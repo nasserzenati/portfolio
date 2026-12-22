@@ -21,6 +21,7 @@ Ouvrir `http://localhost:8000/` (français) ou `http://localhost:8000/?lang=en` 
 
 - Heures libérées/an = heures manuelles/semaine × part récupérable × semaines travaillées.
 - Valeur annuelle = heures libérées/an × coût horaire chargé.
+- Taux de référence indicatif : 60 % (modifiable selon le processus), sans garantie de résultat.
 - 46 semaines par défaut, personnalisables ; EUR et CHF sont des unités de saisie, sans conversion monétaire.
 - Les résultats représentent une valeur de temps hypothétique, **pas** des économies garanties. Les coûts de développement et de maintenance ne sont pas inclus.
 - Les valeurs restent dans le navigateur ; l'utilisateur peut copier ou ajouter une simulation à un brouillon d'e-mail. Aucun envoi automatique.
