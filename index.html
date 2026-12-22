@@ -323,7 +323,7 @@
   <div class="wrap">
     <div class="shead reveal">
       <span class="eyebrow" data-fr="Travaux sélectionnés" data-en="Selected work">Travaux sélectionnés</span>
-      <h2 data-fr="Quatre projets, quatre preuves." data-en="Four projects, four proofs.">Quatre projets, quatre preuves.</h2>
+      <h2 data-fr="Sept projets, sept preuves." data-en="Seven projects, seven proofs.">Sept projets, sept preuves.</h2>
     </div>
 
     <div class="work">
@@ -344,6 +344,25 @@
             <a href="https://github.com/nasserzenati/aegis" target="_blank" rel="noopener">GitHub &#8599;</a>
             <a class="muted" href="https://aegis-nz.streamlit.app/" target="_blank" rel="noopener" data-fr="Version interactive (démarrage ~2 min si en veille) &#8599;" data-en="Interactive version (~2 min cold start if asleep) &#8599;">Version interactive (démarrage ~2 min si en veille) &#8599;</a>
           </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="rail"></div>
+        <div class="cbody">
+          <span class="proof" data-fr="Preuve · IA en environnement régulé" data-en="Proof · AI in regulated environments">Preuve · IA en environnement régulé</span>
+          <div class="ctop">
+            <h3 data-fr="Assistant réglementaire souverain" data-en="Sovereign regulatory assistant">Assistant réglementaire souverain</h3>
+            <div class="tags"><span class="tag">RAG</span><span class="tag" data-fr="LLM local" data-en="Local LLM">LLM local</span><span class="tag" data-fr="FINMA · nLPD" data-en="FINMA · nFADP">FINMA · nLPD</span></div>
+          </div>
+          <p data-fr="Architecture RAG sur site pour une banque privée suisse : l'assistant répond à partir des lois, circulaires et directives internes sans qu'aucune donnée ne sorte. Maquette en quatre versions, développée avec l'IA comme assistant et évaluée sur 34 questions. Les droits d'accès sont appliqués hors du modèle et le montant confidentiel n'a jamais fuité dans les tests. Limite mesurée : les modèles croient un document faux s'il est déclaré « en vigueur ». La gouvernance des métadonnées passe donc avant le choix du modèle." data-en="On-premise RAG architecture for a Swiss private bank: the assistant answers from laws, circulars and internal directives without any data leaving the premises. A four-version prototype, developed with AI as an assistant and evaluated on 34 questions. Access rights are enforced outside the model and the confidential amount never leaked in testing. Measured limit: the models believe a false document if it is labelled “in force”. Metadata governance therefore comes before model choice.">Architecture RAG sur site pour une banque privée suisse : l'assistant répond à partir des lois, circulaires et directives internes sans qu'aucune donnée ne sorte. Maquette en quatre versions, développée avec l'IA comme assistant et évaluée sur 34 questions. Les droits d'accès sont appliqués hors du modèle et le montant confidentiel n'a jamais fuité dans les tests. Limite mesurée : les modèles croient un document faux s'il est déclaré « en vigueur ». La gouvernance des métadonnées passe donc avant le choix du modèle.</p>
+          <div class="xp-kpis" style="margin-bottom:16px">
+            <span class="kpi" data-fr="exactitude <b>7 → 15 / 20</b> (Qwen3, 10 questions finales)" data-en="accuracy <b>7 → 15 / 20</b> (Qwen3, 10 final questions)">exactitude <b>7 → 15 / 20</b> (Qwen3, 10 questions finales)</span>
+            <span class="kpi" data-fr="<b>0</b> fuite avec le filtre d'accès" data-en="<b>0</b> leaks with the access filter"><b>0</b> fuite avec le filtre d'accès</span>
+          </div>
+          <div class="stack">Python · Ollama · Qwen3 8B · Apertus 8B · bge-m3 · Aegis</div>
+          <div class="clinks"><a href="https://github.com/nasserzenati/ead-rag-banque-privee" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <span style="color:var(--faint);font-family:var(--mono);font-size:12px" data-fr="Travail de master individuel · documents internes fictifs" data-en="Individual master's project · fictional internal documents">Travail de master individuel · documents internes fictifs</span></div>
         </div>
       </article>
 
@@ -387,6 +406,42 @@
             <a href="https://laubnb-advisor.streamlit.app/" target="_blank" rel="noopener" data-fr="Application en ligne (démarrage ~2 min si en veille) &#8599;" data-en="Live app (~2 min cold start if asleep) &#8599;">Application en ligne (démarrage ~2 min si en veille) &#8599;</a>
             <a class="muted" href="Rapport_LauBnb_DataPipeline.pdf" target="_blank" rel="noopener" data-fr="Lire le rapport (PDF)" data-en="Read the report (PDF)">Lire le rapport (PDF)</a>
           </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="rail"></div>
+        <div class="cbody">
+          <span class="proof" data-fr="Preuve · qualité des données" data-en="Proof · data quality">Preuve · qualité des données</span>
+          <div class="ctop">
+            <h3 data-fr="Zalaxus : fiabiliser avant de prédire" data-en="Zalaxus: fix the data before predicting">Zalaxus : fiabiliser avant de prédire</h3>
+            <div class="tags"><span class="tag">Dataiku</span><span class="tag" data-fr="Qualité des données" data-en="Data quality">Qualité des données</span><span class="tag">Machine learning</span></div>
+          </div>
+          <p data-fr="Commandes, recommandations et ciblage pour un vendeur de vélos (18 484 clients). La jointure prévue reliait chaque client aux achats d'une autre personne : deux identifiants différents portaient le même nom. Erreur repérée, prouvée par les devises de paiement puis corrigée. La cible à prédire, calculée avec la mauvaise clé, a été reconstruite à partir des vrais achats. Le tout alimente un modèle de ciblage, une API et une webapp." data-en="Ordering, recommendations and targeting for a bicycle retailer (18,484 customers). The specified join linked each customer to someone else's purchases: two different identifiers shared the same name. We spotted the error, proved it using payment currencies, then fixed it. The prediction target, computed with the wrong key, was rebuilt from actual purchases. The result feeds a targeting model, an API and a web app.">Commandes, recommandations et ciblage pour un vendeur de vélos (18 484 clients). La jointure prévue reliait chaque client aux achats d'une autre personne : deux identifiants différents portaient le même nom. Erreur repérée, prouvée par les devises de paiement puis corrigée. La cible à prédire, calculée avec la mauvaise clé, a été reconstruite à partir des vrais achats. Le tout alimente un modèle de ciblage, une API et une webapp.</p>
+          <div class="xp-kpis" style="margin-bottom:16px">
+            <span class="kpi" data-fr="AUC <b>0,55 → 0,82</b> après correction" data-en="AUC <b>0.55 → 0.82</b> after the fix">AUC <b>0,55 → 0,82</b> après correction</span>
+            <span class="kpi" data-fr="validé sur <b>9 242</b> clients mis de côté" data-en="validated on <b>9,242</b> held-out customers">validé sur <b>9 242</b> clients mis de côté</span>
+          </div>
+          <div class="stack">Dataiku · Python · Random Forest · API · webapp</div>
+          <div class="clinks"><span style="color:var(--faint);font-family:var(--mono);font-size:12px" data-fr="Projet de master à quatre · données fictives" data-en="Master's project, team of four · fictional data">Projet de master à quatre · données fictives</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="rail"></div>
+        <div class="cbody">
+          <span class="proof" data-fr="Preuve · du modèle à la décision" data-en="Proof · from model to decision">Preuve · du modèle à la décision</span>
+          <div class="ctop">
+            <h3 data-fr="Prédire les départs d'employés" data-en="Predicting employee attrition">Prédire les départs d'employés</h3>
+            <div class="tags"><span class="tag">Dataiku</span><span class="tag" data-fr="Prédictif" data-en="Predictive">Prédictif</span><span class="tag" data-fr="Équité" data-en="Fairness">Équité</span></div>
+          </div>
+          <p data-fr="Un modèle qui aide les RH à choisir avec qui parler en premier, sur 1 470 employés. Sept algorithmes comparés selon des règles écrites à l'avance : la régression logistique, la plus simple à expliquer, arrive en tête. Âge, genre et état civil sont exclus du modèle, puis les écarts entre groupes sont mesurés : il repère moins bien les départs après 40 ans, une limite documentée. Livré avec une API et une webapp, sans décision automatique." data-en="A model that helps HR decide whom to talk to first, on 1,470 employees. Seven algorithms compared under rules written in advance: logistic regression, the easiest to explain, came out on top. Age, gender and marital status are excluded from the model, then gaps between groups are measured: it is weaker at spotting departures after 40, a documented limitation. Delivered with an API and a web app, with no automated decisions.">Un modèle qui aide les RH à choisir avec qui parler en premier, sur 1 470 employés. Sept algorithmes comparés selon des règles écrites à l'avance : la régression logistique, la plus simple à expliquer, arrive en tête. Âge, genre et état civil sont exclus du modèle, puis les écarts entre groupes sont mesurés : il repère moins bien les départs après 40 ans, une limite documentée. Livré avec une API et une webapp, sans décision automatique.</p>
+          <div class="xp-kpis" style="margin-bottom:16px">
+            <span class="kpi" data-fr="AUC <b>0,85</b> sur le jeu de test" data-en="AUC <b>0.85</b> on the test set">AUC <b>0,85</b> sur le jeu de test</span>
+            <span class="kpi" data-fr="<b>22 sur 29</b> vrais départs parmi les 10 % les plus à risque" data-en="<b>22 of 29</b> actual leavers in the top 10% at risk"><b>22 sur 29</b> vrais départs parmi les 10 % les plus à risque</span>
+          </div>
+          <div class="stack">Dataiku · API · webapp Python</div>
+          <div class="clinks"><span style="color:var(--faint);font-family:var(--mono);font-size:12px" data-fr="Projet de master en binôme · données fictives IBM" data-en="Master's project, team of two · fictional IBM data">Projet de master en binôme · données fictives IBM</span></div>
         </div>
       </article>
 
