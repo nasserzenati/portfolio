@@ -8,15 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <style>
   /* Même système visuel que la page d'accueil du portfolio. */
-  :root{--paper:#EEEEE9;--paper-2:#E3E3DD;--ink:#121211;--ink-2:#34342F;--mute:#5E5E58;
-    --hair:rgba(18,18,17,.2);--accent:#D4381C;
+  :root{--paper:#F1F0EA;--paper-2:#E5E3DA;--ink:#121211;--ink-2:#23231F;--mute:#4D4D47;--blue:#1D3FB8;
+    --hair:rgba(18,18,17,.22);--accent:#D4381C;
     --sans:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
     --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
-  @media (prefers-color-scheme:dark){:root{--paper:#121211;--paper-2:#1D1D1B;--ink:#EEEEE9;--ink-2:#CFCFC8;
-    --mute:#9A9A92;--hair:rgba(238,238,233,.22);--accent:#FF5B3A}}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--paper);color:var(--ink-2);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
   ::selection{background:var(--accent);color:#fff}
@@ -29,7 +27,7 @@
   .topbar .back{font-family:var(--mono);font-size:12.5px;border-bottom:1px solid transparent}
   .topbar .back:hover{border-bottom-color:var(--ink)}
   .wrap{max-width:var(--w);margin:0 auto;padding:clamp(40px,6vw,80px) clamp(20px,4vw,48px) 5rem}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:1.4rem}
+  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:1.4rem}
   .eyebrow b{color:var(--accent);font-weight:500;margin-right:10px}
   h1{font-stretch:112%;font-weight:680;letter-spacing:-.035em;line-height:1;color:var(--ink);
     font-size:clamp(34px,5.6vw,68px);text-wrap:balance}
@@ -37,11 +35,11 @@
     font-size:clamp(22px,2.6vw,30px);margin:3.2rem 0 1rem;padding-top:1rem;border-top:2px solid var(--ink)}
   h3{font-weight:680;color:var(--ink);font-size:1.05rem;letter-spacing:-.01em}
   strong{color:var(--ink);font-weight:650}
-  a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
   a:hover{color:var(--accent)}
   code,pre{font-family:var(--mono)}
   code{background:var(--paper-2);padding:.08rem .35rem;font-size:.82em;color:var(--ink)}
-  .chips{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:1.6rem;font-family:var(--mono);font-size:12px;
+  .chips{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:1.6rem;font-family:var(--mono);font-size:13px;
     letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
   .chip + .chip::before{content:"/";margin:0 10px;color:var(--accent)}
   .chip b{color:var(--ink);font-weight:500}
@@ -60,13 +58,13 @@
   .kpis{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
   .card{padding:1rem 1rem 1.1rem 0;border-top:3px solid var(--accent-c,transparent)}
   .card + .card{padding-left:1rem;border-left:1px solid var(--hair)}
-  .card .lbl{font-family:var(--mono);color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  .card .lbl{font-family:var(--mono);color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em;
     margin-bottom:.4rem;display:flex;align-items:center;gap:7px}
   .card .lbl::before{content:"";flex:none;width:8px;height:8px;background:var(--accent)}
-  .card .val{font-stretch:112%;font-size:2.3rem;font-weight:640;letter-spacing:-.03em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
-  .card .hint{font-family:var(--mono);color:var(--mute);font-size:11.5px;margin-top:.5rem;line-height:1.4}
+  .card .val{color:var(--blue);font-stretch:112%;font-size:2.3rem;font-weight:640;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .card .hint{font-family:var(--mono);color:var(--mute);font-size:12.5px;margin-top:.5rem;line-height:1.4}
   .grid2{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
-  .panel{border:1px solid var(--hair);padding:1.2rem}
+  .panel{border:1px solid var(--hair);background:#fff;padding:1.2rem}
   svg{width:100%;height:auto;display:block;font-family:var(--mono)}
   svg text[fill="#E2E8F0"]{fill:var(--ink)}
   svg text[fill="#94A3B8"]{fill:var(--mute)}
