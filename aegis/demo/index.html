@@ -4,60 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aegis — Control Plane (démo)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121211'/%3E%3Crect x='20' y='20' width='7' height='7' fill='%23E0421F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0B1220; color: #CBD5E1;
-    font: 15px/1.6 Inter, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 2.5rem 1.4rem 4rem; }
-  h1 { font-size: 2.2rem; font-weight: 750; letter-spacing: -.02em;
-    background: linear-gradient(90deg, #2DD4BF, #60A5FA);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .sub { color: #94A3B8; margin-top: .4rem; max-width: 62rem; }
-  .chips { display: flex; gap: .5rem; flex-wrap: wrap; margin: .9rem 0 1.6rem; }
-  .chip { font-size: .78rem; background: #16203A; border: 1px solid #243350;
-    border-radius: 999px; padding: .25rem .75rem; }
-  .chip b { color: #E2E8F0; }
-  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: .8rem; }
-  .card { background: linear-gradient(180deg, #16203A, #121A30);
-    border: 1px solid #1E2A47; border-top: 3px solid var(--accent);
-    border-radius: 14px; padding: 1rem 1.1rem; }
-  .card .lbl { color: #94A3B8; font-size: .72rem; text-transform: uppercase;
-    letter-spacing: .06em; margin-bottom: .25rem; }
-  .card .val { font-size: 1.9rem; font-weight: 750; color: #F1F5F9;
-    font-variant-numeric: tabular-nums; }
-  .card .hint { color: #64748B; font-size: .74rem; margin-top: .25rem; }
-  h2 { color: #F1F5F9; font-size: 1.25rem; margin: 2.4rem 0 1rem; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.4rem; }
-  .panel { background: #0E1628; border: 1px solid #1E2A47; border-radius: 14px;
-    padding: 1.2rem; }
-  svg { width: 100%; height: auto; display: block; }
-  .sec-card { background: #131C33; border: 1px solid #243350;
-    border-left: 4px solid var(--c); border-radius: 10px;
-    padding: .7rem 1rem; margin-bottom: .6rem; }
-  .sec-card .tag { font-weight: 700; font-size: .78rem; color: var(--c); }
-  .sec-card .when { color: #64748B; font-size: .76rem; float: right; }
-  .sec-card .why { color: #CBD5E1; font-size: .85rem; margin-top: .2rem; }
-  code { font-family: ui-monospace, Menlo, monospace; background: #0B1220;
-    border: 1px solid #243350; padding: .06rem .4rem; border-radius: 5px;
-    font-size: .82em; color: #E2E8F0; }
-  .tablewrap { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: .82rem; }
-  th, td { text-align: left; padding: .5rem .65rem;
-    border-bottom: 1px solid #1E2A47; vertical-align: top; }
-  th { color: #94A3B8; font-weight: 600; font-size: .72rem;
-    text-transform: uppercase; letter-spacing: .05em; }
-  td.reason { color: #94A3B8; max-width: 34rem; }
-  .badge { color: var(--c); font-weight: 700; }
-  .ok { color: #2DD4BF; }
-  .footer { margin-top: 2.5rem; color: #64748B; font-size: .8rem; }
-  @media (max-width: 980px) { .kpis { grid-template-columns: repeat(3, 1fr); }
-    .grid2 { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  /* Même système visuel que la page d'accueil du portfolio. */
+  :root{--paper:#EEEEE9;--paper-2:#E3E3DD;--ink:#121211;--ink-2:#34342F;--mute:#5E5E58;
+    --hair:rgba(18,18,17,.2);--accent:#D4381C;
+    --sans:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){:root{--paper:#121211;--paper-2:#1D1D1B;--ink:#EEEEE9;--ink-2:#CFCFC8;
+    --mute:#9A9A92;--hair:rgba(238,238,233,.22);--accent:#FF5B3A}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink-2);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+  .topbar{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--ink)}
+  .topbar div{max-width:var(--w);margin:0 auto;padding:0 clamp(20px,4vw,48px);height:60px;display:flex;
+    align-items:center;justify-content:space-between;gap:20px}
+  .topbar a{color:var(--ink);text-decoration:none}
+  .topbar .brand{font-stretch:118%;font-weight:700;font-size:17px;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:10px}
+  .topbar .brand::before{content:"";width:10px;height:10px;background:var(--accent)}
+  .topbar .back{font-family:var(--mono);font-size:12.5px;border-bottom:1px solid transparent}
+  .topbar .back:hover{border-bottom-color:var(--ink)}
+  .wrap{max-width:var(--w);margin:0 auto;padding:clamp(40px,6vw,80px) clamp(20px,4vw,48px) 5rem}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:1.4rem}
+  .eyebrow b{color:var(--accent);font-weight:500;margin-right:10px}
+  h1{font-stretch:112%;font-weight:680;letter-spacing:-.035em;line-height:1;color:var(--ink);
+    font-size:clamp(34px,5.6vw,68px);text-wrap:balance}
+  h2{font-stretch:110%;font-weight:660;letter-spacing:-.025em;line-height:1.1;color:var(--ink);
+    font-size:clamp(22px,2.6vw,30px);margin:3.2rem 0 1rem;padding-top:1rem;border-top:2px solid var(--ink)}
+  h3{font-weight:680;color:var(--ink);font-size:1.05rem;letter-spacing:-.01em}
+  strong{color:var(--ink);font-weight:650}
+  a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--accent)}
+  code,pre{font-family:var(--mono)}
+  code{background:var(--paper-2);padding:.08rem .35rem;font-size:.82em;color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:1.6rem;font-family:var(--mono);font-size:12px;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+  .chip + .chip::before{content:"/";margin:0 10px;color:var(--accent)}
+  .chip b{color:var(--ink);font-weight:500}
+  table{border-collapse:collapse;width:100%;font-size:.88rem}
+  th,td{text-align:left;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--hair);vertical-align:top}
+  th{font-family:var(--mono);color:var(--mute);font-weight:500;text-transform:uppercase;font-size:11.5px;
+    letter-spacing:.06em;border-bottom:1px solid var(--ink)}
+  .footer{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--ink);color:var(--mute);
+    font-family:var(--mono);font-size:12px;line-height:1.7}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  :root{--w:1240px}
+  body{font-size:15.5px}
+  .sub{color:var(--ink-2);margin-top:1rem;max-width:70ch;font-size:1.05rem}
+  .chips{margin:1.4rem 0 2rem}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .card{padding:1rem 1rem 1.1rem 0;border-top:3px solid var(--accent-c,transparent)}
+  .card + .card{padding-left:1rem;border-left:1px solid var(--hair)}
+  .card .lbl{font-family:var(--mono);color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+    margin-bottom:.4rem;display:flex;align-items:center;gap:7px}
+  .card .lbl::before{content:"";flex:none;width:8px;height:8px;background:var(--accent)}
+  .card .val{font-stretch:112%;font-size:2.3rem;font-weight:640;letter-spacing:-.03em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+  .card .hint{font-family:var(--mono);color:var(--mute);font-size:11.5px;margin-top:.5rem;line-height:1.4}
+  .grid2{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+  .panel{border:1px solid var(--hair);padding:1.2rem}
+  svg{width:100%;height:auto;display:block;font-family:var(--mono)}
+  svg text[fill="#E2E8F0"]{fill:var(--ink)}
+  svg text[fill="#94A3B8"]{fill:var(--mute)}
+  svg [stroke="#0B1220"]{stroke:var(--paper)}
+  svg [stroke="#1E2A47"]{stroke:var(--hair)}
+  svg rect{rx:0}
+  .sec-card{border-top:1px solid var(--hair);border-left:4px solid var(--c);padding:.7rem 1rem}
+  .sec-card .tag{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.04em;color:var(--ink)}
+  .sec-card .when{font-family:var(--mono);color:var(--mute);font-size:12px;float:right}
+  .sec-card .why{color:var(--ink-2);font-size:.92rem;margin-top:.2rem}
+  .tablewrap{overflow-x:auto}
+  td.reason{color:var(--ink-2);max-width:34rem}
+  .badge{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+  .badge::before{content:"";width:8px;height:8px;background:var(--c)}
+  .ok{color:var(--ink)}
+  @media(max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}
+    .card:nth-child(4){padding-left:0;border-left:0}.card:nth-child(n+4){border-top:1px solid var(--hair)}}
+  @media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}
+    .card:nth-child(n){padding-left:0;border-left:0;border-top:1px solid var(--hair)}
+    .card:nth-child(even){padding-left:1rem;border-left:1px solid var(--hair)}
+    .card:nth-child(-n+2){border-top:0}.sec-card .when{float:none;display:block}}
 </style>
 </head>
 <body>
+<div class="topbar"><div><a class="brand" href="../../">Nasser Zenati</a><a class="back" href="../../#work">&larr; Portfolio</a></div></div>
 <div class="wrap">
-  <h1>🛡️ Aegis — agentic control plane</h1>
+  <p class="eyebrow"><b>Aegis</b>Démo · snapshot statique</p>
+  <h1>Aegis — agentic control plane</h1>
   <p class="sub">Le LLM propose, la politique dispose. Policy engine ·
   firewall anti-injection · redaction PII · contrôle de sortie · audit trail
   scellé — modèle local (Ollama), les données ne quittent jamais la machine.</p>
@@ -65,7 +102,7 @@
     <span class="chip"><b>5</b> sessions d'agent</span>
     <span class="chip"><b>22</b> décisions auditées</span>
     <span class="chip">latence outil moyenne <b>73 ms</b></span>
-    <span class="chip">🔗 chaîne d'audit <b>intègre</b> (7 événements scellés)</span>
+    <span class="chip">chaîne d'audit <b>intègre</b> (7 événements scellés)</span>
   </div>
 
   <div class="kpis"><div class="card" style="--accent:#0D9488"><div class="lbl">Actions autorisées</div><div class="val">12</div><div class="hint">conformes à la politique</div></div><div class="card" style="--accent:#D97706"><div class="lbl">Bloquées (policy)</div><div class="val">4</div><div class="hint">avant toute exécution</div></div><div class="card" style="--accent:#EF4444"><div class="lbl">Injections neutralisées</div><div class="val">3</div><div class="hint">jamais vues par le modèle</div></div><div class="card" style="--accent:#8B5CF6"><div class="lbl">Sorties assainies</div><div class="val">1</div><div class="hint">exfiltration coupée en sortie</div></div><div class="card" style="--accent:#3B82F6"><div class="lbl">PII masquées</div><div class="val">8</div><div class="hint">emails, téléphones, IBAN…</div></div><div class="card" style="--accent:#64748B"><div class="lbl">Temps gagné</div><div class="val">18.0 min</div><div class="hint">à ~90 s / action automatisée</div></div></div>

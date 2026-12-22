@@ -3,632 +3,593 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nasser Zenati — AI · Data · Automation</title>
-<meta name="description" content="Nasser Zenati — je conçois des systèmes IA sécurisés, gouvernés et déployables. Aegis, LauBnb, machine learning. nLPD / RGPD / gouvernance des données.">
+<title>Nasser Zenati · Analyse métier, données, IA</title>
+<meta name="description" content="Nasser Zenati, analyste métier et data à Genève. J'amène un besoin métier jusqu'à l'outil livré et adopté : cadrage, données, automatisation et IA gouvernée.">
+<meta property="og:title" content="Nasser Zenati · Analyse métier, données, IA">
+<meta property="og:description" content="J'amène un besoin métier jusqu'à l'outil livré et adopté. Projets, parcours et contact.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121211'/%3E%3Crect x='20' y='20' width='7' height='7' fill='%23E0421F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* Système visuel : grille suisse, une seule couleur d'accent, pas d'arrondis ni de dégradés. */
   :root{
-    --bg:#060B14; --surface:#0C1522; --surface2:#122036; --line:#1D2D44; --line-hi:#31517B;
-    --txt:#EEF4FC; --body:#C7D4E5; --muted:#8FA4BE; --faint:#5D7392;
-    --accent:#63B0FF; --accent-2:#A6D4FF; --signal:#3BE7A5; --danger:#FF8484; --gold:#F5C46B;
-    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    --disp:'Bricolage Grotesque','Inter',sans-serif;
-    --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
-    --maxw:1120px;
-    --r-lg:20px; --r-md:14px;
+    --paper:#EEEEE9; --paper-2:#E3E3DD; --ink:#121211; --ink-2:#34342F; --mute:#5E5E58;
+    --hair:rgba(18,18,17,.2); --accent:#D4381C;
+    --sans:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+    --gap:24px; --pad:clamp(20px,4vw,48px);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#121211; --paper-2:#1D1D1B; --ink:#EEEEE9; --ink-2:#CFCFC8; --mute:#9A9A92;
+      --hair:rgba(238,238,233,.22); --accent:#FF5B3A}
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);
-    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
-    background-image:
-      radial-gradient(75rem 42rem at 82% -12%, rgba(99,176,255,.11), transparent 62%),
-      radial-gradient(52rem 40rem at -12% 8%, rgba(59,231,165,.06), transparent 55%),
-      radial-gradient(60rem 50rem at 50% 120%, rgba(245,196,107,.045), transparent 60%);
-    background-attachment:fixed;}
-  a{color:inherit;text-decoration:none}
-  ::selection{background:rgba(99,176,255,.30)}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
-  .mono{font-family:var(--mono)}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit}
+  ::selection{background:var(--accent);color:#fff}
+  h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+  ul,ol{padding:0;list-style:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+  .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+  .side{grid-column:1 / span 3}
+  .main{grid-column:4 / -1}
+  .label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 
-  /* ---------- top bar ---------- */
-  header.bar{position:sticky;top:0;z-index:30;backdrop-filter:saturate(1.35) blur(14px);
-    background:rgba(6,11,20,.74);border-bottom:1px solid var(--line)}
-  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
-  .brand{font-family:var(--disp);font-weight:700;font-size:18.5px;letter-spacing:-.01em;
-    display:inline-flex;align-items:center;gap:11px}
-  .brand .live{width:8px;height:8px;border-radius:50%;background:var(--signal);
-    box-shadow:0 0 0 0 rgba(59,231,165,.6);animation:beat 2.4s infinite}
-  @keyframes beat{0%{box-shadow:0 0 0 0 rgba(59,231,165,.5)}70%{box-shadow:0 0 0 8px rgba(59,231,165,0)}100%{box-shadow:0 0 0 0 rgba(59,231,165,0)}}
-  .nav{display:flex;align-items:center;gap:26px}
-  .nav a.navlink{position:relative;font-size:14px;color:var(--muted);font-weight:500;padding:4px 0}
-  .nav a.navlink::after{content:"";position:absolute;left:0;right:100%;bottom:-1px;height:1.5px;
-    background:linear-gradient(90deg,var(--accent),var(--signal));transition:right .25s ease}
-  .nav a.navlink:hover{color:var(--txt)}
-  .nav a.navlink:hover::after{right:0}
-  .langtog{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
-  .langtog button{border:0;background:transparent;padding:6px 13px;cursor:pointer;
-    color:var(--muted);font-family:var(--mono);font-size:12px;font-weight:500;transition:.18s}
-  .langtog button.on{background:var(--accent);color:#04101F}
-  @media(max-width:700px){.nav .navlink{display:none}}
+  /* ---------- barre du haut ---------- */
+  header.bar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--ink)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+  .brand{font-stretch:118%;font-weight:700;font-size:17px;letter-spacing:-.01em;text-decoration:none;
+    display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+  .brand::before{content:"";width:10px;height:10px;background:var(--accent)}
+  .nav{display:flex;align-items:center;gap:28px}
+  .nav a.navlink{font-size:14.5px;font-weight:500;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+  .nav a.navlink:hover{border-bottom-color:var(--ink)}
+  .langtog{display:inline-flex;gap:2px;font-family:var(--mono);font-size:12.5px}
+  .langtog button{border:0;background:transparent;color:var(--mute);font:inherit;padding:6px 8px;cursor:pointer;
+    border-bottom:2px solid transparent}
+  .langtog button:hover{color:var(--ink)}
+  .langtog button.on{color:var(--ink);border-bottom-color:var(--accent)}
+  @media(max-width:760px){.nav .navlink{display:none}}
 
-  /* ---------- section chrome ---------- */
-  section{padding:88px 0;border-bottom:1px solid var(--line)}
-  .shead{margin-bottom:42px}
-  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;
-    letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500}
-  .eyebrow::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,var(--accent),transparent)}
-  .shead h2{font-family:var(--disp);font-weight:700;letter-spacing:-.022em;
-    font-size:clamp(27px,3.8vw,40px);line-height:1.08;margin:.35em 0 0}
-  .lead{color:var(--muted);max-width:62ch;font-size:17px}
+  /* ---------- ouverture ---------- */
+  .hero{padding:clamp(40px,7vw,96px) 0 0}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:6px 32px;padding-bottom:clamp(28px,4vw,52px)}
+  .hero h1{font-stretch:112%;font-weight:680;letter-spacing:-.035em;line-height:.98;
+    font-size:clamp(38px,7.4vw,104px);max-width:13ch;text-wrap:balance}
+  .hero h1 .hl{color:var(--accent)}
+  .hero-foot{margin-top:clamp(32px,5vw,64px);padding-top:24px;border-top:1px solid var(--ink);row-gap:24px}
+  .hero-foot .side{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .lede{font-size:clamp(17px,1.55vw,20px);line-height:1.55;color:var(--ink-2);max-width:62ch}
+  .lede strong{color:var(--ink);font-weight:650}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;font-weight:600;font-size:15px;
+    text-decoration:none;border:1px solid var(--ink);background:transparent;color:var(--ink);
+    transition:background .15s,color .15s}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn.pri{background:var(--ink);color:var(--paper)}
+  .btn.pri:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tlink{font-weight:600;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .tlink:hover{color:var(--accent)}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;padding:100px 0 72px;border-bottom:1px solid var(--line);overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:
-      linear-gradient(rgba(99,176,255,.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(99,176,255,.05) 1px, transparent 1px);
-    background-size:56px 56px;
-    -webkit-mask-image:radial-gradient(90rem 42rem at 70% 0%, rgba(0,0,0,.9), transparent 68%);
-    mask-image:radial-gradient(90rem 42rem at 70% 0%, rgba(0,0,0,.9), transparent 68%)}
-  .hero .wrap{position:relative}
-  .kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;
-    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin-bottom:28px;
-    background:rgba(12,21,34,.6)}
-  .kicker b{color:var(--signal);font-weight:500}
-  .hero h1{font-family:var(--disp);font-weight:800;letter-spacing:-.028em;
-    font-size:clamp(38px,6.6vw,72px);line-height:1.01;margin:0 0 .35em;max-width:16ch}
-  .hero h1 .hl{background:linear-gradient(115deg,var(--accent) 10%,var(--accent-2) 55%,var(--signal) 105%);
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{font-size:clamp(17px,2.1vw,20px);color:var(--muted);max-width:58ch;margin:0}
-  .lede strong,.lede b{color:var(--body);font-weight:600}
-  .cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:12px;
-    font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface);
-    color:var(--txt);transition:.18s}
-  .btn:hover{transform:translateY(-2px);border-color:var(--line-hi);box-shadow:0 10px 30px rgba(0,0,0,.4)}
-  .btn.pri{background:linear-gradient(120deg,var(--accent),#3E8FE0);color:#04101F;border-color:transparent;
-    box-shadow:0 8px 26px rgba(99,176,255,.22)}
-  .btn.pri:hover{filter:brightness(1.07);box-shadow:0 12px 34px rgba(99,176,255,.32)}
+  /* ---------- chiffres ---------- */
+  .keys{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+    display:grid;grid-template-columns:1fr 1fr 1.55fr 1fr}
+  .key{min-width:0;padding:22px var(--gap) 24px 0}
+  .key + .key{padding-left:var(--gap);border-left:1px solid var(--hair)}
+  .key b{display:block;font-stretch:112%;font-weight:640;letter-spacing:-.03em;line-height:1;
+    font-size:clamp(26px,3.3vw,46px);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .key span{display:block;margin-top:10px;font-family:var(--mono);font-size:12px;line-height:1.45;color:var(--mute)}
+  @media(max-width:860px){.keys{grid-template-columns:1fr 1fr}
+    .key:nth-child(3){padding-left:0;border-left:0}
+    .key:nth-child(n+3){border-top:1px solid var(--hair)}}
+  @media(max-width:560px){.keys{grid-template-columns:1fr}
+    .key,.key + .key{display:grid;grid-template-columns:150px 1fr;align-items:center;column-gap:16px;padding:14px 0;border-left:0}
+    .key + .key{border-top:1px solid var(--hair)}
+    .key b{font-size:24px}.key span{margin-top:0}}
 
-  /* ---------- signature : Aegis control plane ---------- */
-  .plane{position:relative;margin-top:56px;border:1px solid var(--line);border-radius:var(--r-lg);
-    background:
-      radial-gradient(120% 160% at 50% -35%, rgba(99,176,255,.09), transparent 60%),
-      linear-gradient(180deg,var(--surface),rgba(12,21,34,.55));
-    padding:24px 24px 26px;overflow:hidden;
-    box-shadow:0 24px 60px rgba(0,0,0,.35)}
-  .plane::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-    background-image:
-      linear-gradient(rgba(99,176,255,.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(99,176,255,.045) 1px, transparent 1px);
-    background-size:28px 28px}
-  .plane::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-    background:radial-gradient(24% 80% at 0% 50%, rgba(99,176,255,.22), transparent 70%);
-    transform:translateX(-30%);opacity:0;
-    animation:planesweep 6s cubic-bezier(.55,0,.45,1) infinite}
-  @keyframes planesweep{
-    0%{transform:translateX(-30%);opacity:0}
-    12%{opacity:1}
-    88%{opacity:1}
-    100%{transform:translateX(130%);opacity:0}}
-  .plane-head{position:relative;z-index:1;margin-bottom:22px;display:flex;align-items:center;gap:10px}
-  .plane-dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
-  .plane-ttl{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--muted)}
-  .flow{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
-  .node{display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;
-    font-family:var(--mono);font-size:13px;color:var(--body);background:var(--surface2);
-    border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-  .node i{font-style:normal;font-size:10px;color:var(--faint)}
-  .hop{flex:0 0 26px;text-align:center;color:var(--faint);font-family:var(--mono);font-size:16px}
-  .gate{position:relative;display:flex;flex-direction:column;gap:8px;padding:17px 18px 15px;
-    border:1px solid rgba(99,176,255,.42);border-radius:15px;
-    background:linear-gradient(180deg,rgba(99,176,255,.10),rgba(59,231,165,.04));
-    box-shadow:0 8px 28px rgba(99,176,255,.10);animation:gateglow 4.2s ease-in-out infinite}
-  @keyframes gateglow{0%,100%{box-shadow:0 8px 24px rgba(99,176,255,.07)}
-    50%{box-shadow:0 10px 36px rgba(99,176,255,.18)}}
-  .gate-lbl{position:absolute;top:-9px;left:15px;font-family:var(--mono);font-size:10px;font-weight:700;
-    letter-spacing:.18em;color:var(--accent);background:var(--surface);padding:0 8px;border-radius:4px}
-  .gate-row{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--txt)}
-  .gate-row .gk{color:var(--faint);min-width:64px}
-  .chip{font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:999px;font-weight:500;
-    border:1px solid transparent}
-  .chip.ok{background:rgba(59,231,165,.13);color:var(--signal);border-color:rgba(59,231,165,.32);
-    animation:pulse 3.4s ease-in-out infinite}
-  .chip.no{background:rgba(255,132,132,.08);color:var(--danger);border-color:rgba(255,132,132,.22)}
-  .chip.scan{background:rgba(166,212,255,.12);color:var(--accent-2);border-color:rgba(166,212,255,.30)}
-  .chip.log{background:rgba(99,176,255,.13);color:var(--accent);border-color:rgba(99,176,255,.32);
-    animation:pulse 3.4s ease-in-out .9s infinite}
-  @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
-  .packet{position:absolute;top:50%;left:0;width:10px;height:10px;margin-top:-5px;border-radius:50%;
-    background:var(--signal);pointer-events:none;z-index:3;
-    box-shadow:0 0 12px 3px rgba(59,231,165,.85), -18px 0 18px -5px rgba(59,231,165,.45),
-      -34px 0 26px -10px rgba(59,231,165,.25);
-    animation:packetflow 6s cubic-bezier(.55,0,.45,1) infinite}
-  @keyframes packetflow{
-    0%{left:1%;opacity:0}
-    10%{opacity:1}
-    90%{opacity:1}
-    100%{left:99%;opacity:0}}
+  /* ---------- sections ---------- */
+  section.block{padding:clamp(56px,8vw,112px) 0 0}
+  .shead{padding-top:18px;border-top:2px solid var(--ink);margin-bottom:clamp(28px,4vw,56px);row-gap:14px}
+  .shead .label b{color:var(--accent);font-weight:500;margin-right:10px}
+  .shead h2{font-stretch:112%;font-weight:660;letter-spacing:-.03em;line-height:1.02;
+    font-size:clamp(28px,4.4vw,60px);text-wrap:balance}
+  .shead .lead{margin-top:18px;color:var(--ink-2);max-width:62ch}
+
+  .about p{font-size:clamp(18px,1.7vw,22px);line-height:1.5;max-width:60ch;color:var(--ink-2)}
+  .about p + p{margin-top:20px}
+
+  /* ---------- projets ---------- */
+  .work{counter-reset:proj}
+  .proj{counter-increment:proj;padding:clamp(26px,3.4vw,44px) 0;border-top:1px solid var(--ink);row-gap:16px}
+  .proj:first-child{border-top:0;padding-top:0}
+  .proj-n::before{content:counter(proj,decimal-leading-zero);display:block;font-stretch:118%;font-weight:300;
+    font-size:clamp(40px,5.2vw,72px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .proof{display:block;margin-top:14px;max-width:24ch;line-height:1.5}
+  .proj h3,.xp h3{font-stretch:108%;font-weight:680;letter-spacing:-.02em;line-height:1.12;
+    font-size:clamp(23px,2.5vw,32px)}
+  .tags{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:10px;font-family:var(--mono);font-size:12px;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+  .tags span + span::before{content:"/";margin:0 10px;color:var(--accent)}
+  .desc{margin-top:16px;max-width:68ch;color:var(--ink-2)}
+  .desc a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .desc a:hover{color:var(--accent)}
+  .figs{display:flex;flex-wrap:wrap;margin-top:22px;border-top:1px solid var(--hair)}
+  .fig{padding:14px 36px 2px 0;min-width:200px}
+  .fig b{display:block;font-stretch:110%;font-weight:640;font-size:25px;letter-spacing:-.02em;line-height:1.15;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fig span{display:block;margin-top:3px;font-family:var(--mono);font-size:12px;line-height:1.45;color:var(--mute);max-width:30ch}
+  .stack{margin-top:20px;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--mute);max-width:76ch}
+  .xp .tags{margin-top:16px}
+  .links{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12px;color:var(--mute)}
+
+  /* schéma de flux, commun à Aegis et au cadrage métier */
+  .flowfig{margin-top:22px}
+  .flowfig figcaption,.flowcap{font-family:var(--mono);font-size:12px;color:var(--mute);margin-bottom:10px}
+  .flow{display:flex;align-items:stretch;gap:0 38px;font-family:var(--mono);font-size:13px}
+  .flow.steps{counter-reset:st;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:820px}
+  .flow.steps li{counter-increment:st}
+  .flow.steps li::after{content:counter(st,decimal-leading-zero);order:-1;font-size:11px;color:var(--mute)}
+  .flow li{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;
+    border:1px solid var(--ink);padding:10px 14px;line-height:1.4}
+  .flow li + li::before{content:"\2192";position:absolute;left:-29px;top:50%;transform:translateY(-50%);
+    font-family:var(--sans);font-size:19px;line-height:1;color:var(--accent)}
+  .flow small{font-size:11px;color:var(--mute)}
+  .flow .gate{background:var(--ink);color:var(--paper);padding:12px 16px;gap:3px}
+  .flow .gate b{font-weight:500;letter-spacing:.16em;font-size:11px;color:var(--accent);margin-bottom:3px}
+  .flow .gate span{display:flex;gap:14px}
+  .flow .gate i{font-style:normal;opacity:.6;min-width:62px}
+  @media (prefers-color-scheme:dark){.flow .gate b{color:#B92D14}}
   @media(max-width:640px){
-    .flow{flex-direction:column;align-items:stretch}
-    .node,.gate{width:100%}.hop{transform:rotate(90deg);flex-basis:auto;padding:2px 0}
-    .packet{display:none}}
+    .flow,.flow.steps{display:flex;flex-direction:column;gap:30px 0}
+    .flow li + li::before{content:"\2193";left:16px;top:-25px;transform:none}}
 
-  /* ---------- about ---------- */
-  .about p{font-size:18px;max-width:66ch;margin:0 0 16px;color:var(--body)}
-  .about strong{color:var(--txt);font-weight:600}
+  /* ---------- parcours ---------- */
+  .xp-item{padding:clamp(24px,3vw,38px) 0;border-top:1px solid var(--ink);row-gap:12px}
+  .xp-item:first-child{border-top:0;padding-top:0}
+  .xp-when{font-family:var(--mono);font-size:13.5px;font-weight:500}
+  .xp-where{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:4px}
+  .xp-org{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin-top:8px}
+  .edu{margin-top:clamp(40px,5vw,64px);border-top:2px solid var(--ink);padding-top:18px;row-gap:22px}
+  .edu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap)}
+  .edu-item{padding:16px 0;border-top:1px solid var(--hair)}
+  .edu-item:nth-child(-n+2){border-top:0;padding-top:0}
+  .edu-deg{font-weight:650;font-size:17px;line-height:1.3}
+  .edu-meta{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:5px}
 
-  /* ---------- work ---------- */
-  .work{display:grid;gap:20px}
-  .card{position:relative;border:1px solid var(--line);border-radius:var(--r-lg);
-    background:linear-gradient(180deg,var(--surface),rgba(12,21,34,.5));
-    display:grid;grid-template-columns:4px 1fr;overflow:hidden;
-    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-  .card:hover{transform:translateY(-4px);border-color:var(--line-hi);box-shadow:0 22px 50px rgba(0,0,0,.45)}
-  .rail{background:linear-gradient(var(--accent),#2E6FBF);transition:width .22s ease}
-  .card.aegis .rail{background:linear-gradient(var(--signal),#1E9A72)}
-  .cbody{padding:30px 32px}
-  .proof{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.20em;text-transform:uppercase;
-    color:var(--gold);margin-bottom:12px;display:inline-flex;align-items:center;gap:8px}
-  .proof::before{content:"";width:14px;height:1px;background:var(--gold);opacity:.7}
-  .ctop{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  .ctop h3{font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:-.015em;margin:0}
-  .tags{display:flex;flex-wrap:wrap;gap:7px}
-  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--muted);
-    border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:rgba(18,32,54,.5)}
-  .card p{margin:15px 0 16px;max-width:66ch;color:var(--body)}
-  .stack{font-family:var(--mono);font-size:12.5px;color:var(--faint);margin-bottom:12px}
-  .clinks{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:600}
-  .clinks a{color:var(--accent);display:inline-flex;align-items:center;gap:6px;transition:.15s}
-  .clinks a:hover{color:var(--accent-2)}
-  .clinks a.muted{color:var(--muted)}
-  .clinks a.muted:hover{color:var(--txt)}
-  .ba-flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:2px 0 16px}
-  .ba-step{font-family:var(--mono);font-size:11.5px;color:var(--body);background:var(--surface2);
-    border:1px solid var(--line);border-radius:9px;padding:5px 11px;line-height:1.3}
-  .ba-arrow{color:var(--accent);font-family:var(--mono);font-size:13px}
-  .card p.ba-kpi{font-size:13.5px;color:var(--muted);margin:0}
-
-  /* ---------- experience ---------- */
-  .xp{position:relative;display:grid;gap:0}
-  .xp-item{position:relative;display:grid;grid-template-columns:140px 1fr;gap:28px;padding:0 0 38px}
-  .xp-item:last-child{padding-bottom:0}
-  .xp-when{font-family:var(--mono);font-size:12.5px;color:var(--accent);padding-top:2px;white-space:nowrap}
-  .xp-where{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:5px}
-  .xp-main{position:relative;padding-left:30px;border-left:1px solid var(--line)}
-  .xp-item:last-child .xp-main{border-left-color:transparent}
-  .xp-main::before{content:"";position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;
-    background:var(--accent);box-shadow:0 0 0 5px rgba(99,176,255,.12)}
-  .xp-item.founder .xp-main::before{background:var(--signal);box-shadow:0 0 0 5px rgba(59,231,165,.14)}
-  .xp-role{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.012em;margin:0}
-  .xp-org{font-family:var(--mono);font-size:13px;color:var(--muted);margin:5px 0 13px}
-  .xp-main p{margin:0 0 14px;max-width:64ch;color:var(--body);font-size:15.5px;line-height:1.58}
-  .xp-kpis{display:flex;flex-wrap:wrap;gap:8px}
-  .kpi{font-family:var(--mono);font-size:11.5px;color:var(--body);background:var(--surface2);
-    border:1px solid var(--line);border-radius:999px;padding:4px 12px}
-  .kpi b{color:var(--signal);font-weight:600}
-  .edu{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-  .edu-item{border:1px solid var(--line);border-radius:var(--r-md);padding:17px 19px;background:var(--surface);
-    transition:border-color .2s}
-  .edu-item:hover{border-color:var(--line-hi)}
-  .edu-deg{font-weight:600;font-size:14.5px;color:var(--txt);margin:0 0 5px;line-height:1.35}
-  .edu-meta{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
-  @media(max-width:640px){.xp-item{grid-template-columns:1fr;gap:8px}
-    .xp-main{padding-left:24px}.xp-when{padding-top:0}}
-
-  /* ---------- skills ---------- */
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
-  .skill{border:1px solid var(--line);border-radius:16px;padding:23px;background:var(--surface);
-    transition:border-color .2s,transform .2s}
-  .skill:hover{border-color:var(--line-hi);transform:translateY(-2px)}
-  .skill.hot{border-color:rgba(59,231,165,.35);background:linear-gradient(180deg,rgba(59,231,165,.06),var(--surface))}
-  .skill h4{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--accent);margin:0 0 13px;font-weight:500}
-  .skill.hot h4{color:var(--signal)}
-  .skill ul{margin:0;padding:0;list-style:none}
-  .skill li{padding:7px 0;font-size:15px;border-top:1px solid var(--line);color:var(--body)}
+  /* ---------- compétences ---------- */
+  .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px var(--gap)}
+  .skill{border-top:1px solid var(--ink);padding-top:14px}
+  .skill.hot{border-top:3px solid var(--accent);padding-top:12px}
+  .skill h4{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+  .skill li{padding:7px 0;border-top:1px solid var(--hair);font-size:16px;color:var(--ink-2)}
   .skill li:first-child{border-top:0}
 
   /* ---------- contact ---------- */
-  .contact .lead{margin-bottom:28px}
-  .contactlinks{display:flex;flex-wrap:wrap;gap:12px}
+  .contact .lead{color:var(--ink-2);max-width:56ch;font-size:clamp(17px,1.55vw,20px)}
+  .mail{display:inline-block;margin-top:28px;font-stretch:112%;font-weight:660;letter-spacing:-.03em;line-height:1.1;
+    font-size:clamp(19px,5.3vw,44px);text-decoration:underline;text-decoration-color:var(--accent);
+    text-decoration-thickness:.07em;text-underline-offset:.16em;overflow-wrap:anywhere}
+  .mail:hover{color:var(--accent)}
+  .contactlinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
-  footer{padding:42px 0;color:var(--faint);font-size:13px;font-family:var(--mono)}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer{margin-top:clamp(56px,8vw,112px);border-top:1px solid var(--ink);padding:22px 0 34px;
+    font-family:var(--mono);font-size:12px;color:var(--mute)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
 
-  /* ---------- motion & a11y ---------- */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none}
-    .gate,.chip.ok,.chip.log,.chip.scan,.brand .live,.plane::after,.packet{animation:none}
-    .packet{display:none}
-    html{scroll-behavior:auto}.btn:hover,.card:hover,.skill:hover{transform:none}
+  @media(max-width:860px){
+    .side,.main{grid-column:1 / -1}
+    .proj-n::before{font-size:40px}
+    .proof{margin-top:8px;max-width:none}
+    .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  @media(max-width:560px){
+    body{font-size:16px}
+    .skills,.edu-list{grid-template-columns:1fr}
+    .edu-item:nth-child(2){border-top:1px solid var(--hair);padding-top:16px}
+    .fig{padding-right:26px}
+    .btn{padding:12px 16px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media print{header.bar{position:static}.langtog{display:none}}
 </style>
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="live" aria-hidden="true"></span>Nasser Zenati</a>
+    <a class="brand" href="#top">Nasser Zenati</a>
     <nav class="nav">
       <a class="navlink" href="#work" data-fr="Travaux" data-en="Work">Travaux</a>
       <a class="navlink" href="#experience" data-fr="Parcours" data-en="Experience">Parcours</a>
       <a class="navlink" href="#skills" data-fr="Compétences" data-en="Skills">Compétences</a>
       <a class="navlink" href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
-      <span class="langtog" role="group" aria-label="Language">
-        <button id="fr" class="on" onclick="setLang('fr')">FR</button>
-        <button id="en" onclick="setLang('en')">EN</button>
+      <span class="langtog" role="group" aria-label="Langue / Language">
+        <button id="fr" class="on" type="button" aria-pressed="true" onclick="setLang('fr')">FR</button>
+        <button id="en" type="button" aria-pressed="false" onclick="setLang('en')">EN</button>
       </span>
     </nav>
   </div>
 </header>
 
-<a id="top"></a>
+<main id="top">
 <section class="hero">
   <div class="wrap">
-    <span class="kicker"><b>●</b> <span data-fr="Analyse métier · Données · IA" data-en="Business analysis · Data · AI">Analyse métier · Données · IA</span></span>
-    <h1 data-fr="J'amène un besoin métier <span class='hl'>jusqu'à l'outil livré et adopté</span>."
-        data-en="I take a business need <span class='hl'>all the way to a shipped, adopted tool</span>.">J'amène un besoin métier <span class="hl">jusqu'à l'outil livré et adopté</span>.</h1>
-    <p class="lede"
-       data-fr="Analyste métier à l'interface du métier, du SI et de la data : j'élicite et cadre les besoins (BPMN, user stories, ateliers), puis je conçois et fiabilise les outils qui les servent (data, automatisation, IA), jusqu'au déploiement gouverné. Business &amp; Data Analyst en freelance, Master MSI (HES-SO). <strong>Actuellement stagiaire à la CNUCED (Nations Unies), à Genève.</strong>"
-       data-en="Business analyst at the intersection of business, IS and data: I elicit and frame needs (BPMN, user stories, workshops), then design and harden the tools that serve them (data, automation, AI), through to governed delivery. Freelance Business &amp; Data Analyst, MSc Information Systems Management (HES-SO). <strong>Currently an intern at UNCTAD (United Nations) in Geneva.</strong>">Analyste métier à l'interface du métier, du SI et de la data : j'élicite et cadre les besoins (BPMN, user stories, ateliers), puis je conçois et fiabilise les outils qui les servent (data, automatisation, IA), jusqu'au déploiement gouverné. Business &amp; Data Analyst en freelance, Master MSI (HES-SO). <strong>Actuellement stagiaire à la CNUCED (Nations Unies), à Genève.</strong></p>
+    <div class="hero-meta label">
+      <span>Portfolio</span>
+      <span data-fr="Analyse métier · Données · IA" data-en="Business analysis · Data · AI">Analyse métier · Données · IA</span>
+      <span data-fr="Genève, Suisse" data-en="Geneva, Switzerland">Genève, Suisse</span>
+    </div>
+    <h1 data-fr="J’amène un besoin métier <span class='hl'>jusqu’à l’outil livré et adopté</span>."
+        data-en="I take a business need <span class='hl'>all the way to a shipped, adopted tool</span>.">J’amène un besoin métier <span class='hl'>jusqu’à l’outil livré et adopté</span>.</h1>
 
-    <div class="cta">
-      <a class="btn pri" href="#work" data-fr="Voir mes projets" data-en="See my work">Voir mes projets</a>
-      <a class="btn" href="https://github.com/nasserzenati" target="_blank" rel="noopener">GitHub &#8599;</a>
+    <div class="hero-foot grid">
+      <div class="side">
+        <a class="btn pri" href="#work" data-fr="Voir mes projets &darr;" data-en="See my work &darr;">Voir mes projets &darr;</a>
+        <a class="tlink" href="https://github.com/nasserzenati" target="_blank" rel="noopener">GitHub &#8599;</a>
+        <a class="tlink" href="https://www.linkedin.com/in/nasserzenati" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+      </div>
+      <p class="lede main"
+         data-fr="Analyste métier à l'interface du métier, du SI et de la data : j'élicite et cadre les besoins (BPMN, user stories, ateliers), puis je conçois et fiabilise les outils qui les servent (data, automatisation, IA), jusqu'au déploiement gouverné. Business &amp; Data Analyst en freelance, Master MSI (HES-SO). <strong>Actuellement stagiaire à la CNUCED (Nations Unies), à Genève.</strong>"
+         data-en="Business analyst at the intersection of business, IS and data: I elicit and frame needs (BPMN, user stories, workshops), then design and harden the tools that serve them (data, automation, AI), through to governed delivery. Freelance Business &amp; Data Analyst, MSc Information Systems Management (HES-SO). <strong>Currently an intern at UNCTAD (United Nations) in Geneva.</strong>">Analyste métier à l'interface du métier, du SI et de la data : j'élicite et cadre les besoins (BPMN, user stories, ateliers), puis je conçois et fiabilise les outils qui les servent (data, automatisation, IA), jusqu'au déploiement gouverné. Business &amp; Data Analyst en freelance, Master MSI (HES-SO). <strong>Actuellement stagiaire à la CNUCED (Nations Unies), à Genève.</strong></p>
     </div>
 
-    <div class="plane reveal">
-      <div class="plane-head">
-        <span class="plane-dot" aria-hidden="true"></span>
-        <span class="plane-ttl" data-fr="Control plane : comment une requête traverse Aegis" data-en="Control plane: how a request flows through Aegis">Control plane : comment une requête traverse Aegis</span>
-      </div>
-      <div class="flow">
-        <span class="packet" aria-hidden="true"></span>
-        <span class="node">request</span>
-        <span class="hop">&rarr;</span>
-        <span class="node">agent<i>LLM local</i></span>
-        <span class="hop">&rarr;</span>
-        <span class="gate">
-          <span class="gate-lbl">AEGIS</span>
-          <span class="gate-row"><span class="gk">policy</span><span class="chip ok">allow</span><span class="chip no">deny</span></span>
-          <span class="gate-row"><span class="gk">firewall</span><span class="chip scan">screened</span></span>
-          <span class="gate-row"><span class="gk">audit</span><span class="chip log">logged</span></span>
-        </span>
-        <span class="hop">&rarr;</span>
-        <span class="node">tool</span>
-      </div>
+    <div class="keys">
+      <div class="key"><b data-fr="−60&nbsp;%" data-en="−60%">−60&nbsp;%</b><span data-fr="temps de reporting, missions freelance" data-en="reporting time, freelance work">temps de reporting, missions freelance</span></div>
+      <div class="key"><b>80+</b><span data-fr="utilisateurs formés aux outils livrés" data-en="users trained on the tools delivered">utilisateurs formés aux outils livrés</span></div>
+      <div class="key"><b data-fr="0,55 &rarr; 0,82" data-en="0.55 &rarr; 0.82">0,55 &rarr; 0,82</b><span data-fr="AUC après correction des données, projet Zalaxus" data-en="AUC after fixing the data, Zalaxus project">AUC après correction des données, projet Zalaxus</span></div>
+      <div class="key"><b>0</b><span data-fr="fuite de donnée confidentielle, assistant RAG bancaire" data-en="confidential-data leaks, banking RAG assistant">fuite de donnée confidentielle, assistant RAG bancaire</span></div>
     </div>
   </div>
 </section>
 
-<section class="about" id="about">
-  <div class="wrap reveal">
-    <span class="eyebrow" data-fr="Profil" data-en="About">Profil</span>
-    <div class="shead"><h2 data-fr="Construire, sécuriser, faire adopter." data-en="Build it, secure it, get it adopted.">Construire, sécuriser, faire adopter.</h2></div>
-    <p data-fr="Depuis 2024, j'accompagne des PME en freelance : extractions et analyses de données, automatisation des reportings, et conception d'outils qui modernisent le travail des équipes. Mon passé d'entrepreneur me donne l'autonomie et le sens du concret ; mon Master MSI, la culture du système d'information."
-       data-en="Since 2024 I've worked with SMEs as a freelancer: data extraction and analysis, reporting automation, and tools that modernise how teams work. My background as a founder gives me autonomy and a bias for shipping; my MSc in Information Systems Management, the systems grounding.">Depuis 2024, j'accompagne des PME en freelance : extractions et analyses de données, automatisation des reportings, et conception d'outils qui modernisent le travail des équipes. Mon passé d'entrepreneur me donne l'autonomie et le sens du concret ; mon Master MSI, la culture du système d'information.</p>
-    <p data-fr="Ce qui me distingue : je ne m'arrête pas au prototype. Je pense gouvernance, sécurité et conformité (nLPD, RGPD, gouvernance des données) pour que ce que je construis tienne en production, même en environnement régulé."
-       data-en="What sets me apart: I don't stop at the prototype. I think governance, security and compliance (Swiss nFADP, GDPR, data governance) so what I build holds up in production, even in regulated environments.">Ce qui me distingue : je ne m'arrête pas au prototype. Je pense gouvernance, sécurité et conformité (nLPD, RGPD, gouvernance des données) pour que ce que je construis tienne en production, même en environnement régulé.</p>
-  </div>
-</section>
-
-<section id="work">
+<section class="block about" id="about">
   <div class="wrap">
-    <div class="shead reveal">
-      <span class="eyebrow" data-fr="Travaux sélectionnés" data-en="Selected work">Travaux sélectionnés</span>
-      <h2 data-fr="Sept projets, sept preuves." data-en="Seven projects, seven proofs.">Sept projets, sept preuves.</h2>
+    <div class="shead grid">
+      <div class="side label"><b>01</b><span data-fr="Profil" data-en="About">Profil</span></div>
+      <h2 class="main" data-fr="Construire, sécuriser, faire adopter." data-en="Build it, secure it, get it adopted.">Construire, sécuriser, faire adopter.</h2>
+    </div>
+    <div class="grid">
+      <div class="main">
+        <p data-fr="Depuis 2024, j'accompagne des PME en freelance : extractions et analyses de données, automatisation des reportings, et conception d'outils qui modernisent le travail des équipes. Mon passé d'entrepreneur me donne l'autonomie et le sens du concret ; mon Master MSI, la culture du système d'information."
+           data-en="Since 2024 I've worked with SMEs as a freelancer: data extraction and analysis, reporting automation, and tools that modernise how teams work. My background as a founder gives me autonomy and a bias for shipping; my MSc in Information Systems Management, the systems grounding.">Depuis 2024, j'accompagne des PME en freelance : extractions et analyses de données, automatisation des reportings, et conception d'outils qui modernisent le travail des équipes. Mon passé d'entrepreneur me donne l'autonomie et le sens du concret ; mon Master MSI, la culture du système d'information.</p>
+        <p data-fr="Ce qui me distingue : je ne m'arrête pas au prototype. Je pense gouvernance, sécurité et conformité (nLPD, RGPD, gouvernance des données) pour que ce que je construis tienne en production, même en environnement régulé."
+           data-en="What sets me apart: I don't stop at the prototype. I think governance, security and compliance (Swiss nFADP, GDPR, data governance) so what I build holds up in production, even in regulated environments.">Ce qui me distingue : je ne m'arrête pas au prototype. Je pense gouvernance, sécurité et conformité (nLPD, RGPD, gouvernance des données) pour que ce que je construis tienne en production, même en environnement régulé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="shead grid">
+      <div class="side label"><b>02</b><span data-fr="Travaux sélectionnés" data-en="Selected work">Travaux sélectionnés</span></div>
+      <h2 class="main" data-fr="Sept projets, sept preuves." data-en="Seven projects, seven proofs.">Sept projets, sept preuves.</h2>
     </div>
 
     <div class="work">
-      <article class="card aegis reveal">
-        <div class="rail"></div>
-        <div class="cbody">
-          <span class="proof" data-fr="Preuve · sécurité &amp; gouvernance IA" data-en="Proof · AI security &amp; governance">Preuve · sécurité &amp; gouvernance IA</span>
-          <div class="ctop">
-            <h3>Aegis</h3>
-            <div class="tags"><span class="tag">AI security</span><span class="tag">MCP</span><span class="tag">Audit</span><span class="tag">Open-source</span></div>
-          </div>
-          <p data-fr="Un « control plane » qui s'intercale entre un agent IA et ses outils : moteur d'autorisation déterministe, firewall anti-injection (directe et indirecte), et audit trail complet avec métriques de ROI. Objectif : rendre un agent déployable et auditable en environnement régulé. Modèle exécuté en local — aucune donnée ne quitte la machine."
+      <article class="proj grid">
+        <div class="side"><span class="proj-n" aria-hidden="true"></span>
+          <span class="proof label" data-fr="Preuve · sécurité &amp; gouvernance IA" data-en="Proof · AI security &amp; governance">Preuve · sécurité &amp; gouvernance IA</span></div>
+        <div class="main">
+          <h3>Aegis</h3>
+          <p class="tags"><span>AI security</span><span>MCP</span><span>Audit</span><span>Open-source</span></p>
+          <p class="desc" data-fr="Un « control plane » qui s'intercale entre un agent IA et ses outils : moteur d'autorisation déterministe, firewall anti-injection (directe et indirecte), et audit trail complet avec métriques de ROI. Objectif : rendre un agent déployable et auditable en environnement régulé. Modèle exécuté en local — aucune donnée ne quitte la machine."
              data-en="A control plane between an AI agent and its tools: deterministic policy engine, prompt-injection firewall (direct and indirect), and a full audit trail with ROI metrics. The goal: make an agent deployable and auditable in regulated environments. The model runs locally — no data leaves the machine.">Un « control plane » qui s'intercale entre un agent IA et ses outils : moteur d'autorisation déterministe, firewall anti-injection (directe et indirecte), et audit trail complet avec métriques de ROI. Objectif : rendre un agent déployable et auditable en environnement régulé. Modèle exécuté en local — aucune donnée ne quitte la machine.</p>
-          <div class="stack">Python · Ollama (LLM local) · MCP · SQLite · Streamlit</div>
-          <div class="clinks">
-            <a href="aegis/demo/" target="_blank" rel="noopener" data-fr="Démo &#8599;" data-en="Demo &#8599;">Démo &#8599;</a>
-            <a href="aegis/docs/" target="_blank" rel="noopener" data-fr="Documentation &#8599;" data-en="Documentation &#8599;">Documentation &#8599;</a>
-            <a href="https://github.com/nasserzenati/aegis" target="_blank" rel="noopener">GitHub &#8599;</a>
-            <a class="muted" href="https://aegis-nz.streamlit.app/" target="_blank" rel="noopener" data-fr="Version interactive (démarrage ~2 min si en veille) &#8599;" data-en="Interactive version (~2 min cold start if asleep) &#8599;">Version interactive (démarrage ~2 min si en veille) &#8599;</a>
-          </div>
+          <figure class="flowfig">
+            <figcaption data-fr="Control plane : comment une requête traverse Aegis" data-en="Control plane: how a request flows through Aegis">Control plane : comment une requête traverse Aegis</figcaption>
+            <ol class="flow">
+              <li>request</li>
+              <li>agent<small data-fr="LLM local" data-en="local LLM">LLM local</small></li>
+              <li class="gate"><b>AEGIS</b><span><i>policy</i>allow / deny</span><span><i>firewall</i>screened</span><span><i>audit</i>logged</span></li>
+              <li>tool</li>
+            </ol>
+          </figure>
+          <p class="stack">Python · Ollama (LLM local) · MCP · SQLite · Streamlit</p>
+          <p class="links">
+            <a class="tlink" href="aegis/demo/" data-fr="Démo &#8599;" data-en="Demo &#8599;">Démo &#8599;</a>
+            <a class="tlink" href="aegis/docs/" data-fr="Documentation &#8599;" data-en="Documentation &#8599;">Documentation &#8599;</a>
+            <a class="tlink" href="https://github.com/nasserzenati/aegis" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <a class="tlink" href="https://aegis-nz.streamlit.app/" target="_blank" rel="noopener" data-fr="Version interactive &#8599;" data-en="Interactive version &#8599;">Version interactive &#8599;</a>
+            <span class="note" data-fr="démarrage ~2 min si en veille" data-en="~2 min cold start if asleep">démarrage ~2 min si en veille</span>
+          </p>
         </div>
       </article>
 
-      <article class="card reveal">
-        <div class="rail"></div>
-        <div class="cbody">
-          <span class="proof" data-fr="Preuve · IA en environnement régulé" data-en="Proof · AI in regulated environments">Preuve · IA en environnement régulé</span>
-          <div class="ctop">
-            <h3 data-fr="Assistant réglementaire souverain" data-en="Sovereign regulatory assistant">Assistant réglementaire souverain</h3>
-            <div class="tags"><span class="tag">RAG</span><span class="tag" data-fr="LLM local" data-en="Local LLM">LLM local</span><span class="tag" data-fr="FINMA · nLPD" data-en="FINMA · nFADP">FINMA · nLPD</span></div>
+      <article class="proj grid">
+        <div class="side"><span class="proj-n" aria-hidden="true"></span>
+          <span class="proof label" data-fr="Preuve · IA en environnement régulé" data-en="Proof · AI in regulated environments">Preuve · IA en environnement régulé</span></div>
+        <div class="main">
+          <h3 data-fr="Assistant réglementaire souverain" data-en="Sovereign regulatory assistant">Assistant réglementaire souverain</h3>
+          <p class="tags"><span>RAG</span><span data-fr="LLM local" data-en="Local LLM">LLM local</span><span data-fr="FINMA · nLPD" data-en="FINMA · nFADP">FINMA · nLPD</span></p>
+          <p class="desc" data-fr="Architecture RAG sur site pour une banque privée suisse : l'assistant répond à partir des lois, circulaires et directives internes sans qu'aucune donnée ne sorte. Maquette en quatre versions, développée avec l'IA comme assistant et évaluée sur 34 questions. Les droits d'accès sont appliqués hors du modèle et le montant confidentiel n'a jamais fuité dans les tests. Limite mesurée : les modèles croient un document faux s'il est déclaré « en vigueur ». La gouvernance des métadonnées passe donc avant le choix du modèle."
+             data-en="On-premise RAG architecture for a Swiss private bank: the assistant answers from laws, circulars and internal directives without any data leaving the premises. A four-version prototype, developed with AI as an assistant and evaluated on 34 questions. Access rights are enforced outside the model and the confidential amount never leaked in testing. Measured limit: the models believe a false document if it is labelled “in force”. Metadata governance therefore comes before model choice.">Architecture RAG sur site pour une banque privée suisse : l'assistant répond à partir des lois, circulaires et directives internes sans qu'aucune donnée ne sorte. Maquette en quatre versions, développée avec l'IA comme assistant et évaluée sur 34 questions. Les droits d'accès sont appliqués hors du modèle et le montant confidentiel n'a jamais fuité dans les tests. Limite mesurée : les modèles croient un document faux s'il est déclaré « en vigueur ». La gouvernance des métadonnées passe donc avant le choix du modèle.</p>
+          <div class="figs">
+            <div class="fig"><b>7 &rarr; 15 / 20</b><span data-fr="exactitude (Qwen3, 10 questions finales)" data-en="accuracy (Qwen3, 10 final questions)">exactitude (Qwen3, 10 questions finales)</span></div>
+            <div class="fig"><b>0</b><span data-fr="fuite avec le filtre d'accès" data-en="leaks with the access filter">fuite avec le filtre d'accès</span></div>
           </div>
-          <p data-fr="Architecture RAG sur site pour une banque privée suisse : l'assistant répond à partir des lois, circulaires et directives internes sans qu'aucune donnée ne sorte. Maquette en quatre versions, développée avec l'IA comme assistant et évaluée sur 34 questions. Les droits d'accès sont appliqués hors du modèle et le montant confidentiel n'a jamais fuité dans les tests. Limite mesurée : les modèles croient un document faux s'il est déclaré « en vigueur ». La gouvernance des métadonnées passe donc avant le choix du modèle." data-en="On-premise RAG architecture for a Swiss private bank: the assistant answers from laws, circulars and internal directives without any data leaving the premises. A four-version prototype, developed with AI as an assistant and evaluated on 34 questions. Access rights are enforced outside the model and the confidential amount never leaked in testing. Measured limit: the models believe a false document if it is labelled “in force”. Metadata governance therefore comes before model choice.">Architecture RAG sur site pour une banque privée suisse : l'assistant répond à partir des lois, circulaires et directives internes sans qu'aucune donnée ne sorte. Maquette en quatre versions, développée avec l'IA comme assistant et évaluée sur 34 questions. Les droits d'accès sont appliqués hors du modèle et le montant confidentiel n'a jamais fuité dans les tests. Limite mesurée : les modèles croient un document faux s'il est déclaré « en vigueur ». La gouvernance des métadonnées passe donc avant le choix du modèle.</p>
-          <div class="xp-kpis" style="margin-bottom:16px">
-            <span class="kpi" data-fr="exactitude <b>7 → 15 / 20</b> (Qwen3, 10 questions finales)" data-en="accuracy <b>7 → 15 / 20</b> (Qwen3, 10 final questions)">exactitude <b>7 → 15 / 20</b> (Qwen3, 10 questions finales)</span>
-            <span class="kpi" data-fr="<b>0</b> fuite avec le filtre d'accès" data-en="<b>0</b> leaks with the access filter"><b>0</b> fuite avec le filtre d'accès</span>
-          </div>
-          <div class="stack">Python · Ollama · Qwen3 8B · Apertus 8B · bge-m3 · Aegis</div>
-          <div class="clinks"><a href="https://github.com/nasserzenati/ead-rag-banque-privee" target="_blank" rel="noopener">GitHub &#8599;</a>
-            <span style="color:var(--faint);font-family:var(--mono);font-size:12px" data-fr="Travail de master individuel · documents internes fictifs" data-en="Individual master's project · fictional internal documents">Travail de master individuel · documents internes fictifs</span></div>
+          <p class="stack">Python · Ollama · Qwen3 8B · Apertus 8B · bge-m3 · Aegis</p>
+          <p class="links">
+            <a class="tlink" href="https://github.com/nasserzenati/ead-rag-banque-privee" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <span class="note" data-fr="Travail de master individuel · documents internes fictifs" data-en="Individual master's project · fictional internal documents">Travail de master individuel · documents internes fictifs</span>
+          </p>
         </div>
       </article>
 
-      <article class="card reveal">
-        <div class="rail"></div>
-        <div class="cbody">
-          <span class="proof" data-fr="Preuve · cadrage métier" data-en="Proof · business scoping">Preuve · cadrage métier</span>
-          <div class="ctop">
-            <h3 data-fr="Analyse métier &amp; cadrage de processus" data-en="Business analysis &amp; process scoping">Analyse métier &amp; cadrage de processus</h3>
-            <div class="tags"><span class="tag">BPMN</span><span class="tag">User Stories</span><span class="tag">JIRA</span><span class="tag" data-fr="Ateliers" data-en="Workshops">Ateliers</span></div>
-          </div>
-          <p data-fr="Cadrage d'un système multi-agents de tri de demandes entrantes B2B : classification, routage, garde-fous et validation humaine."
+      <article class="proj grid">
+        <div class="side"><span class="proj-n" aria-hidden="true"></span>
+          <span class="proof label" data-fr="Preuve · cadrage métier" data-en="Proof · business scoping">Preuve · cadrage métier</span></div>
+        <div class="main">
+          <h3 data-fr="Analyse métier &amp; cadrage de processus" data-en="Business analysis &amp; process scoping">Analyse métier &amp; cadrage de processus</h3>
+          <p class="tags"><span>BPMN</span><span>User Stories</span><span>JIRA</span><span data-fr="Ateliers" data-en="Workshops">Ateliers</span></p>
+          <p class="desc" data-fr="Cadrage d'un système multi-agents de tri de demandes entrantes B2B : classification, routage, garde-fous et validation humaine."
              data-en="Scoping of a multi-agent system for triaging inbound B2B requests: classification, routing, guardrails and human validation.">Cadrage d'un système multi-agents de tri de demandes entrantes B2B : classification, routage, garde-fous et validation humaine.</p>
-          <div class="ba-flow">
-            <span class="ba-step" data-fr="Élicitation &amp; quantification" data-en="Elicitation &amp; quantification">Élicitation &amp; quantification</span>
-            <span class="ba-arrow">&rarr;</span>
-            <span class="ba-step">AS-IS / TO-BE · BPMN</span>
-            <span class="ba-arrow">&rarr;</span>
-            <span class="ba-step" data-fr="User stories + critères" data-en="User stories + criteria">User stories + critères</span>
-            <span class="ba-arrow">&rarr;</span>
-            <span class="ba-step" data-fr="Atelier de priorisation" data-en="Prioritisation workshop">Atelier de priorisation</span>
+          <div class="flowfig">
+            <ol class="flow steps">
+              <li data-fr="Élicitation &amp; quantification" data-en="Elicitation &amp; quantification">Élicitation &amp; quantification</li>
+              <li>AS-IS / TO-BE · BPMN</li>
+              <li data-fr="User stories + critères" data-en="User stories + criteria">User stories + critères</li>
+              <li data-fr="Atelier de priorisation" data-en="Prioritisation workshop">Atelier de priorisation</li>
+            </ol>
           </div>
-          <p class="ba-kpi" data-fr="KPI définis pour la mesure post-déploiement : précision de classification, taux d'escalade correcte, robustesse."
+          <p class="stack" data-fr="KPI définis pour la mesure post-déploiement : précision de classification, taux d'escalade correcte, robustesse."
              data-en="KPIs defined for post-deployment measurement: classification accuracy, correct-escalation rate, robustness.">KPI définis pour la mesure post-déploiement : précision de classification, taux d'escalade correcte, robustesse.</p>
-          <div class="clinks"><span style="color:var(--faint);font-family:var(--mono);font-size:12px" data-fr="Exemple anonymisé · confidentialité client" data-en="Anonymised example · client confidentiality">Exemple anonymisé · confidentialité client</span></div>
+          <p class="links"><span class="note" data-fr="Exemple anonymisé · confidentialité client" data-en="Anonymised example · client confidentiality">Exemple anonymisé · confidentialité client</span></p>
         </div>
       </article>
 
-      <article class="card reveal">
-        <div class="rail"></div>
-        <div class="cbody">
-          <span class="proof" data-fr="Preuve · data engineering &amp; produit" data-en="Proof · data engineering &amp; product">Preuve · data engineering &amp; produit</span>
-          <div class="ctop">
-            <h3>LauBnb</h3>
-            <div class="tags"><span class="tag">Data pipeline</span><span class="tag">Visualisation</span><span class="tag">IA</span></div>
-          </div>
-          <p data-fr="Une application qui collecte et fiabilise plus de 1 000 annonces sur 17 zones (jointure spatiale), visualise le marché par quartier, et génère automatiquement des rapports d'aide à la décision via un agent IA conversationnel."
+      <article class="proj grid">
+        <div class="side"><span class="proj-n" aria-hidden="true"></span>
+          <span class="proof label" data-fr="Preuve · data engineering &amp; produit" data-en="Proof · data engineering &amp; product">Preuve · data engineering &amp; produit</span></div>
+        <div class="main">
+          <h3>LauBnb</h3>
+          <p class="tags"><span>Data pipeline</span><span>Visualisation</span><span data-fr="IA" data-en="AI">IA</span></p>
+          <p class="desc" data-fr="Une application qui collecte et fiabilise plus de 1 000 annonces sur 17 zones (jointure spatiale), visualise le marché par quartier, et génère automatiquement des rapports d'aide à la décision via un agent IA conversationnel."
              data-en="An app that collects and cleans 1,000+ listings across 17 zones (spatial join), visualises the market by neighbourhood, and automatically generates decision-support reports through a conversational AI agent.">Une application qui collecte et fiabilise plus de 1 000 annonces sur 17 zones (jointure spatiale), visualise le marché par quartier, et génère automatiquement des rapports d'aide à la décision via un agent IA conversationnel.</p>
-          <div class="stack">Python · Streamlit · agent LLM · jointure spatiale</div>
-          <div class="clinks">
-            <a href="https://laubnb-advisor.streamlit.app/" target="_blank" rel="noopener" data-fr="Application en ligne (démarrage ~2 min si en veille) &#8599;" data-en="Live app (~2 min cold start if asleep) &#8599;">Application en ligne (démarrage ~2 min si en veille) &#8599;</a>
-            <a class="muted" href="Rapport_LauBnb_DataPipeline.pdf" target="_blank" rel="noopener" data-fr="Lire le rapport (PDF)" data-en="Read the report (PDF)">Lire le rapport (PDF)</a>
+          <div class="figs">
+            <div class="fig"><b data-fr="1 000+" data-en="1,000+">1 000+</b><span data-fr="annonces collectées et fiabilisées" data-en="listings collected and cleaned">annonces collectées et fiabilisées</span></div>
+            <div class="fig"><b>17</b><span data-fr="zones, par jointure spatiale" data-en="zones, by spatial join">zones, par jointure spatiale</span></div>
           </div>
+          <p class="stack" data-fr="Python · Streamlit · agent LLM · jointure spatiale" data-en="Python · Streamlit · LLM agent · spatial join">Python · Streamlit · agent LLM · jointure spatiale</p>
+          <p class="links">
+            <a class="tlink" href="https://laubnb-advisor.streamlit.app/" target="_blank" rel="noopener" data-fr="Application en ligne &#8599;" data-en="Live app &#8599;">Application en ligne &#8599;</a>
+            <a class="tlink" href="Rapport_LauBnb_DataPipeline.pdf" target="_blank" rel="noopener" data-fr="Lire le rapport (PDF)" data-en="Read the report (PDF)">Lire le rapport (PDF)</a>
+            <span class="note" data-fr="démarrage ~2 min si en veille" data-en="~2 min cold start if asleep">démarrage ~2 min si en veille</span>
+          </p>
         </div>
       </article>
 
-      <article class="card reveal">
-        <div class="rail"></div>
-        <div class="cbody">
-          <span class="proof" data-fr="Preuve · qualité des données" data-en="Proof · data quality">Preuve · qualité des données</span>
-          <div class="ctop">
-            <h3 data-fr="Zalaxus : fiabiliser avant de prédire" data-en="Zalaxus: fix the data before predicting">Zalaxus : fiabiliser avant de prédire</h3>
-            <div class="tags"><span class="tag">Dataiku</span><span class="tag" data-fr="Qualité des données" data-en="Data quality">Qualité des données</span><span class="tag">Machine learning</span></div>
+      <article class="proj grid">
+        <div class="side"><span class="proj-n" aria-hidden="true"></span>
+          <span class="proof label" data-fr="Preuve · qualité des données" data-en="Proof · data quality">Preuve · qualité des données</span></div>
+        <div class="main">
+          <h3 data-fr="Zalaxus : fiabiliser avant de prédire" data-en="Zalaxus: fix the data before predicting">Zalaxus : fiabiliser avant de prédire</h3>
+          <p class="tags"><span>Dataiku</span><span data-fr="Qualité des données" data-en="Data quality">Qualité des données</span><span>Machine learning</span></p>
+          <p class="desc" data-fr="Commandes, recommandations et ciblage pour un vendeur de vélos (18 484 clients). La jointure prévue reliait chaque client aux achats d'une autre personne : deux identifiants différents portaient le même nom. Erreur repérée, prouvée par les devises de paiement puis corrigée. La cible à prédire, calculée avec la mauvaise clé, a été reconstruite à partir des vrais achats. Le tout alimente un modèle de ciblage, une API et une webapp."
+             data-en="Ordering, recommendations and targeting for a bicycle retailer (18,484 customers). The specified join linked each customer to someone else's purchases: two different identifiers shared the same name. We spotted the error, proved it using payment currencies, then fixed it. The prediction target, computed with the wrong key, was rebuilt from actual purchases. The result feeds a targeting model, an API and a web app.">Commandes, recommandations et ciblage pour un vendeur de vélos (18 484 clients). La jointure prévue reliait chaque client aux achats d'une autre personne : deux identifiants différents portaient le même nom. Erreur repérée, prouvée par les devises de paiement puis corrigée. La cible à prédire, calculée avec la mauvaise clé, a été reconstruite à partir des vrais achats. Le tout alimente un modèle de ciblage, une API et une webapp.</p>
+          <div class="figs">
+            <div class="fig"><b data-fr="0,55 &rarr; 0,82" data-en="0.55 &rarr; 0.82">0,55 &rarr; 0,82</b><span data-fr="AUC après correction" data-en="AUC after the fix">AUC après correction</span></div>
+            <div class="fig"><b data-fr="9 242" data-en="9,242">9 242</b><span data-fr="clients mis de côté pour la validation" data-en="held-out customers used for validation">clients mis de côté pour la validation</span></div>
           </div>
-          <p data-fr="Commandes, recommandations et ciblage pour un vendeur de vélos (18 484 clients). La jointure prévue reliait chaque client aux achats d'une autre personne : deux identifiants différents portaient le même nom. Erreur repérée, prouvée par les devises de paiement puis corrigée. La cible à prédire, calculée avec la mauvaise clé, a été reconstruite à partir des vrais achats. Le tout alimente un modèle de ciblage, une API et une webapp." data-en="Ordering, recommendations and targeting for a bicycle retailer (18,484 customers). The specified join linked each customer to someone else's purchases: two different identifiers shared the same name. We spotted the error, proved it using payment currencies, then fixed it. The prediction target, computed with the wrong key, was rebuilt from actual purchases. The result feeds a targeting model, an API and a web app.">Commandes, recommandations et ciblage pour un vendeur de vélos (18 484 clients). La jointure prévue reliait chaque client aux achats d'une autre personne : deux identifiants différents portaient le même nom. Erreur repérée, prouvée par les devises de paiement puis corrigée. La cible à prédire, calculée avec la mauvaise clé, a été reconstruite à partir des vrais achats. Le tout alimente un modèle de ciblage, une API et une webapp.</p>
-          <div class="xp-kpis" style="margin-bottom:16px">
-            <span class="kpi" data-fr="AUC <b>0,55 → 0,82</b> après correction" data-en="AUC <b>0.55 → 0.82</b> after the fix">AUC <b>0,55 → 0,82</b> après correction</span>
-            <span class="kpi" data-fr="validé sur <b>9 242</b> clients mis de côté" data-en="validated on <b>9,242</b> held-out customers">validé sur <b>9 242</b> clients mis de côté</span>
-          </div>
-          <div class="stack">Dataiku · Python · Random Forest · API · webapp</div>
-          <div class="clinks"><span style="color:var(--faint);font-family:var(--mono);font-size:12px" data-fr="Projet de master à quatre · données fictives" data-en="Master's project, team of four · fictional data">Projet de master à quatre · données fictives</span></div>
+          <p class="stack">Dataiku · Python · Random Forest · API · webapp</p>
+          <p class="links"><span class="note" data-fr="Projet de master à quatre · données fictives" data-en="Master's project, team of four · fictional data">Projet de master à quatre · données fictives</span></p>
         </div>
       </article>
 
-      <article class="card reveal">
-        <div class="rail"></div>
-        <div class="cbody">
-          <span class="proof" data-fr="Preuve · du modèle à la décision" data-en="Proof · from model to decision">Preuve · du modèle à la décision</span>
-          <div class="ctop">
-            <h3 data-fr="Prédire les départs d'employés" data-en="Predicting employee attrition">Prédire les départs d'employés</h3>
-            <div class="tags"><span class="tag">Dataiku</span><span class="tag" data-fr="Prédictif" data-en="Predictive">Prédictif</span><span class="tag" data-fr="Équité" data-en="Fairness">Équité</span></div>
+      <article class="proj grid">
+        <div class="side"><span class="proj-n" aria-hidden="true"></span>
+          <span class="proof label" data-fr="Preuve · du modèle à la décision" data-en="Proof · from model to decision">Preuve · du modèle à la décision</span></div>
+        <div class="main">
+          <h3 data-fr="Prédire les départs d'employés" data-en="Predicting employee attrition">Prédire les départs d'employés</h3>
+          <p class="tags"><span>Dataiku</span><span data-fr="Prédictif" data-en="Predictive">Prédictif</span><span data-fr="Équité" data-en="Fairness">Équité</span></p>
+          <p class="desc" data-fr="Un modèle qui aide les RH à choisir avec qui parler en premier, sur 1 470 employés. Sept algorithmes comparés selon des règles écrites à l'avance : la régression logistique, la plus simple à expliquer, arrive en tête. Âge, genre et état civil sont exclus du modèle, puis les écarts entre groupes sont mesurés : il repère moins bien les départs après 40 ans, une limite documentée. Livré avec une API et une webapp, sans décision automatique."
+             data-en="A model that helps HR decide whom to talk to first, on 1,470 employees. Seven algorithms compared under rules written in advance: logistic regression, the easiest to explain, came out on top. Age, gender and marital status are excluded from the model, then gaps between groups are measured: it is weaker at spotting departures after 40, a documented limitation. Delivered with an API and a web app, with no automated decisions.">Un modèle qui aide les RH à choisir avec qui parler en premier, sur 1 470 employés. Sept algorithmes comparés selon des règles écrites à l'avance : la régression logistique, la plus simple à expliquer, arrive en tête. Âge, genre et état civil sont exclus du modèle, puis les écarts entre groupes sont mesurés : il repère moins bien les départs après 40 ans, une limite documentée. Livré avec une API et une webapp, sans décision automatique.</p>
+          <div class="figs">
+            <div class="fig"><b data-fr="0,85" data-en="0.85">0,85</b><span data-fr="AUC sur le jeu de test" data-en="AUC on the test set">AUC sur le jeu de test</span></div>
+            <div class="fig"><b data-fr="22 sur 29" data-en="22 of 29">22 sur 29</b><span data-fr="vrais départs parmi les 10 % les plus à risque" data-en="actual leavers in the top 10% at risk">vrais départs parmi les 10 % les plus à risque</span></div>
           </div>
-          <p data-fr="Un modèle qui aide les RH à choisir avec qui parler en premier, sur 1 470 employés. Sept algorithmes comparés selon des règles écrites à l'avance : la régression logistique, la plus simple à expliquer, arrive en tête. Âge, genre et état civil sont exclus du modèle, puis les écarts entre groupes sont mesurés : il repère moins bien les départs après 40 ans, une limite documentée. Livré avec une API et une webapp, sans décision automatique." data-en="A model that helps HR decide whom to talk to first, on 1,470 employees. Seven algorithms compared under rules written in advance: logistic regression, the easiest to explain, came out on top. Age, gender and marital status are excluded from the model, then gaps between groups are measured: it is weaker at spotting departures after 40, a documented limitation. Delivered with an API and a web app, with no automated decisions.">Un modèle qui aide les RH à choisir avec qui parler en premier, sur 1 470 employés. Sept algorithmes comparés selon des règles écrites à l'avance : la régression logistique, la plus simple à expliquer, arrive en tête. Âge, genre et état civil sont exclus du modèle, puis les écarts entre groupes sont mesurés : il repère moins bien les départs après 40 ans, une limite documentée. Livré avec une API et une webapp, sans décision automatique.</p>
-          <div class="xp-kpis" style="margin-bottom:16px">
-            <span class="kpi" data-fr="AUC <b>0,85</b> sur le jeu de test" data-en="AUC <b>0.85</b> on the test set">AUC <b>0,85</b> sur le jeu de test</span>
-            <span class="kpi" data-fr="<b>22 sur 29</b> vrais départs parmi les 10 % les plus à risque" data-en="<b>22 of 29</b> actual leavers in the top 10% at risk"><b>22 sur 29</b> vrais départs parmi les 10 % les plus à risque</span>
-          </div>
-          <div class="stack">Dataiku · API · webapp Python</div>
-          <div class="clinks"><span style="color:var(--faint);font-family:var(--mono);font-size:12px" data-fr="Projet de master en binôme · données fictives IBM" data-en="Master's project, team of two · fictional IBM data">Projet de master en binôme · données fictives IBM</span></div>
+          <p class="stack" data-fr="Dataiku · API · webapp Python" data-en="Dataiku · API · Python web app">Dataiku · API · webapp Python</p>
+          <p class="links"><span class="note" data-fr="Projet de master en binôme · données fictives IBM" data-en="Master's project, team of two · fictional IBM data">Projet de master en binôme · données fictives IBM</span></p>
         </div>
       </article>
 
-      <article class="card reveal">
-        <div class="rail"></div>
-        <div class="cbody">
-          <span class="proof" data-fr="Preuve · machine learning" data-en="Proof · machine learning">Preuve · machine learning</span>
-          <div class="ctop">
-            <h3 data-fr="Scoring &amp; segmentation client" data-en="Customer scoring &amp; segmentation">Scoring &amp; segmentation client</h3>
-            <div class="tags"><span class="tag">Machine learning</span><span class="tag">Prédictif</span></div>
+      <article class="proj grid">
+        <div class="side"><span class="proj-n" aria-hidden="true"></span>
+          <span class="proof label" data-fr="Preuve · machine learning" data-en="Proof · machine learning">Preuve · machine learning</span></div>
+        <div class="main">
+          <h3 data-fr="Scoring &amp; segmentation client" data-en="Customer scoring &amp; segmentation">Scoring &amp; segmentation client</h3>
+          <p class="tags"><span>Machine learning</span><span data-fr="Prédictif" data-en="Predictive">Prédictif</span></p>
+          <p class="desc" data-fr="Pipeline ML sur 631 000 transactions (5 sources jointes, nettoyage, valeurs aberrantes) : modèle prédictif de valeur client (Random Forest, R² = 0,96, contrôle du data leakage) et segmentation K-means en 5 profils actionnables."
+             data-en="ML pipeline on 631,000 transactions (5 joined sources, cleaning, outlier handling): predictive customer-value model (Random Forest, R² = 0.96, data-leakage control) and K-means segmentation into 5 actionable profiles.">Pipeline ML sur 631 000 transactions (5 sources jointes, nettoyage, valeurs aberrantes) : modèle prédictif de valeur client (Random Forest, R² = 0,96, contrôle du data leakage) et segmentation K-means en 5 profils actionnables.</p>
+          <div class="figs">
+            <div class="fig"><b data-fr="631 000" data-en="631,000">631 000</b><span data-fr="transactions, 5 sources jointes" data-en="transactions, 5 joined sources">transactions, 5 sources jointes</span></div>
+            <div class="fig"><b data-fr="0,96" data-en="0.96">0,96</b><span data-fr="R² du modèle de valeur client" data-en="R² of the customer-value model">R² du modèle de valeur client</span></div>
+            <div class="fig"><b>5</b><span data-fr="profils clients (K-means)" data-en="customer profiles (K-means)">profils clients (K-means)</span></div>
           </div>
-          <p data-fr="Pipeline ML sur 631 000 transactions (5 sources jointes, nettoyage, valeurs aberrantes) : modèle prédictif de valeur client (Random Forest, R²=0.96, contrôle du data leakage) et segmentation K-means en 5 profils actionnables."
-             data-en="ML pipeline on 631,000 transactions (5 joined sources, cleaning, outlier handling): predictive customer-value model (Random Forest, R²=0.96, data-leakage control) and K-means segmentation into 5 actionable profiles.">Pipeline ML sur 631 000 transactions (5 sources jointes, nettoyage, valeurs aberrantes) : modèle prédictif de valeur client (Random Forest, R²=0.96, contrôle du data leakage) et segmentation K-means en 5 profils actionnables.</p>
-          <div class="stack">Dataiku · Python · scikit-learn</div>
-          <div class="clinks">
-            <a class="muted" href="Rapport_ML.pdf" target="_blank" rel="noopener" data-fr="Lire le rapport (PDF)" data-en="Read the report (PDF)">Lire le rapport (PDF)</a>
-          </div>
+          <p class="stack">Dataiku · Python · scikit-learn</p>
+          <p class="links"><a class="tlink" href="Rapport_ML.pdf" target="_blank" rel="noopener" data-fr="Lire le rapport (PDF)" data-en="Read the report (PDF)">Lire le rapport (PDF)</a></p>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="experience">
+<section class="block" id="experience">
   <div class="wrap">
-    <div class="shead reveal">
-      <span class="eyebrow" data-fr="Parcours" data-en="Experience">Parcours</span>
-      <h2 data-fr="Cadrer, construire, faire adopter." data-en="Plan it, build it, get it adopted.">Cadrer, construire, faire adopter.</h2>
-      <p class="lead" data-fr="Mon parcours réel, du terrain entrepreneurial à la data et l'IA. À l'intersection de la gestion de projet et de la technique. Les chiffres ci-dessous sont ceux que je peux défendre."
-         data-en="My real track record, from founding a company to data and AI. At the intersection of project management and engineering. The figures below are ones I can stand behind.">Mon parcours réel, du terrain entrepreneurial à la data et l'IA. À l'intersection de la gestion de projet et de la technique. Les chiffres ci-dessous sont ceux que je peux défendre.</p>
+    <div class="shead grid">
+      <div class="side label"><b>03</b><span data-fr="Parcours" data-en="Experience">Parcours</span></div>
+      <div class="main">
+        <h2 data-fr="Cadrer, construire, faire adopter." data-en="Plan it, build it, get it adopted.">Cadrer, construire, faire adopter.</h2>
+        <p class="lead" data-fr="Mon parcours réel, du terrain entrepreneurial à la data et l'IA. À l'intersection de la gestion de projet et de la technique. Les chiffres ci-dessous sont ceux que je peux défendre."
+           data-en="My real track record, from founding a company to data and AI. At the intersection of project management and engineering. The figures below are ones I can stand behind.">Mon parcours réel, du terrain entrepreneurial à la data et l'IA. À l'intersection de la gestion de projet et de la technique. Les chiffres ci-dessous sont ceux que je peux défendre.</p>
+      </div>
     </div>
 
     <div class="xp">
-      <div class="xp-item reveal">
-        <div>
+      <div class="xp-item grid">
+        <div class="side">
           <div class="xp-when">2026 — 2027</div>
           <div class="xp-where" data-fr="Genève" data-en="Geneva">Genève</div>
         </div>
-        <div class="xp-main">
-          <h3 class="xp-role" data-fr="Stagiaire Nowcasts — CNUCED (Nations Unies)" data-en="Nowcasts Intern — UNCTAD (United Nations)">Stagiaire Nowcasts — CNUCED (Nations Unies)</h3>
+        <div class="main">
+          <h3 data-fr="Stagiaire Nowcasts — CNUCED (Nations Unies)" data-en="Nowcasts Intern — UNCTAD (United Nations)">Stagiaire Nowcasts — CNUCED (Nations Unies)</h3>
           <div class="xp-org" data-fr="Service statistique · décembre 2026 à avril 2027" data-en="Statistics Service · December 2026 to April 2027">Service statistique · décembre 2026 à avril 2027</div>
-          <p data-fr="Les <a href='https://unctadstat.unctad.org/EN/Nowcasts.html' target='_blank' rel='noopener' style='color:var(--accent)'>nowcasts de la CNUCED</a> estiment le commerce mondial en temps réel, chaque semaine, et donnent une information rapide qui <a href='https://unctad.org/news/new-unctad-website-monitors-global-trade-and-gdp-real-time' target='_blank' rel='noopener' style='color:var(--accent)'>aide à orienter les politiques publiques</a>. Je développe un nouveau modèle de nowcast, en cours, et j'ai construit des contrôles qualité automatiques sur les données qui entrent dans les nowcasts et sur les estimations qui en sortent."
-             data-en="<a href='https://unctadstat.unctad.org/EN/Nowcasts.html' target='_blank' rel='noopener' style='color:var(--accent)'>UNCTAD nowcasts</a> estimate global trade in real time, every week, and give timely information to <a href='https://unctad.org/news/new-unctad-website-monitors-global-trade-and-gdp-real-time' target='_blank' rel='noopener' style='color:var(--accent)'>help guide policy responses</a>. I am developing a new nowcasting model, currently in progress, and I built automated quality checks on the data going into the nowcasts and on the estimates coming out.">Les <a href='https://unctadstat.unctad.org/EN/Nowcasts.html' target='_blank' rel='noopener' style='color:var(--accent)'>nowcasts de la CNUCED</a> estiment le commerce mondial en temps réel, chaque semaine, et donnent une information rapide qui <a href='https://unctad.org/news/new-unctad-website-monitors-global-trade-and-gdp-real-time' target='_blank' rel='noopener' style='color:var(--accent)'>aide à orienter les politiques publiques</a>. Je développe un nouveau modèle de nowcast, en cours, et j'ai construit des contrôles qualité automatiques sur les données qui entrent dans les nowcasts et sur les estimations qui en sortent.</p>
-          <div class="xp-kpis">
-            <span class="kpi" data-fr="séries temporelles" data-en="time series">séries temporelles</span>
-            <span class="kpi" data-fr="qualité des données" data-en="data quality">qualité des données</span>
-            <span class="kpi" data-fr="travail interne, non montré ici" data-en="internal work, not shown here">travail interne, non montré ici</span>
-          </div>
+          <p class="desc" data-fr="Les <a href='https://unctadstat.unctad.org/EN/Nowcasts.html' target='_blank' rel='noopener'>nowcasts de la CNUCED</a> estiment le commerce mondial en temps réel, chaque semaine, et donnent une information rapide qui <a href='https://unctad.org/news/new-unctad-website-monitors-global-trade-and-gdp-real-time' target='_blank' rel='noopener'>aide à orienter les politiques publiques</a>. Je développe un nouveau modèle de nowcast, en cours, et j'ai construit des contrôles qualité automatiques sur les données qui entrent dans les nowcasts et sur les estimations qui en sortent."
+             data-en="<a href='https://unctadstat.unctad.org/EN/Nowcasts.html' target='_blank' rel='noopener'>UNCTAD nowcasts</a> estimate global trade in real time, every week, and give timely information to <a href='https://unctad.org/news/new-unctad-website-monitors-global-trade-and-gdp-real-time' target='_blank' rel='noopener'>help guide policy responses</a>. I am developing a new nowcasting model, currently in progress, and I built automated quality checks on the data going into the nowcasts and on the estimates coming out.">Les <a href='https://unctadstat.unctad.org/EN/Nowcasts.html' target='_blank' rel='noopener'>nowcasts de la CNUCED</a> estiment le commerce mondial en temps réel, chaque semaine, et donnent une information rapide qui <a href='https://unctad.org/news/new-unctad-website-monitors-global-trade-and-gdp-real-time' target='_blank' rel='noopener'>aide à orienter les politiques publiques</a>. Je développe un nouveau modèle de nowcast, en cours, et j'ai construit des contrôles qualité automatiques sur les données qui entrent dans les nowcasts et sur les estimations qui en sortent.</p>
+          <p class="tags"><span data-fr="séries temporelles" data-en="time series">séries temporelles</span><span data-fr="qualité des données" data-en="data quality">qualité des données</span><span data-fr="travail interne, non montré ici" data-en="internal work, not shown here">travail interne, non montré ici</span></p>
         </div>
       </div>
 
-      <div class="xp-item reveal">
-        <div>
+      <div class="xp-item grid">
+        <div class="side">
           <div class="xp-when" data-fr="2024 — présent" data-en="2024 — present">2024 — présent</div>
-          <div class="xp-where">Suisse romande &amp; Dubaï</div>
+          <div class="xp-where" data-fr="Suisse romande &amp; Dubaï" data-en="Western Switzerland &amp; Dubai">Suisse romande &amp; Dubaï</div>
         </div>
-        <div class="xp-main">
-          <h3 class="xp-role" data-fr="Business &amp; Data Analyst — Freelance" data-en="Business &amp; Data Analyst — Freelance">Business &amp; Data Analyst — Freelance</h3>
+        <div class="main">
+          <h3 data-fr="Business &amp; Data Analyst — Freelance" data-en="Business &amp; Data Analyst — Freelance">Business &amp; Data Analyst — Freelance</h3>
           <div class="xp-org" data-fr="PME · cadrage, build &amp; adoption" data-en="SMEs · scoping, build &amp; adoption">PME · cadrage, build &amp; adoption</div>
-          <p data-fr="Je transforme un besoin métier en outil livré et adopté : cadrage, automatisation de reportings via agents IA, tableaux de bord, et formation des équipes. À l'intersection du PM et de la technique."
+          <p class="desc" data-fr="Je transforme un besoin métier en outil livré et adopté : cadrage, automatisation de reportings via agents IA, tableaux de bord, et formation des équipes. À l'intersection du PM et de la technique."
              data-en="I turn a business need into a tool that ships and gets adopted: scoping, reporting automation via AI agents, dashboards, and team training. At the intersection of PM and engineering.">Je transforme un besoin métier en outil livré et adopté : cadrage, automatisation de reportings via agents IA, tableaux de bord, et formation des équipes. À l'intersection du PM et de la technique.</p>
-          <div class="xp-kpis">
-            <span class="kpi" data-fr="temps de reporting <b>−60%</b>" data-en="reporting time <b>−60%</b>">temps de reporting <b>−60%</b></span>
-            <span class="kpi" data-fr="temps de recherche <b>−35%</b>" data-en="search time <b>−35%</b>">temps de recherche <b>−35%</b></span>
-            <span class="kpi" data-fr="<b>80+</b> utilisateurs formés" data-en="<b>80+</b> users trained"><b>80+</b> utilisateurs formés</span>
-            <span class="kpi" data-fr="<b>15 000+</b> enregistrements" data-en="<b>15,000+</b> records"><b>15 000+</b> enregistrements</span>
+          <div class="figs">
+            <div class="fig"><b data-fr="−60&nbsp;%" data-en="−60%">−60&nbsp;%</b><span data-fr="temps de reporting" data-en="reporting time">temps de reporting</span></div>
+            <div class="fig"><b data-fr="−35&nbsp;%" data-en="−35%">−35&nbsp;%</b><span data-fr="temps de recherche" data-en="search time">temps de recherche</span></div>
+            <div class="fig"><b>80+</b><span data-fr="utilisateurs formés" data-en="users trained">utilisateurs formés</span></div>
+            <div class="fig"><b data-fr="15 000+" data-en="15,000+">15 000+</b><span data-fr="enregistrements" data-en="records">enregistrements</span></div>
           </div>
         </div>
       </div>
 
-      <div class="xp-item founder reveal">
-        <div>
+      <div class="xp-item grid">
+        <div class="side">
           <div class="xp-when">2021 — 2024</div>
           <div class="xp-where">Annecy, France</div>
         </div>
-        <div class="xp-main">
-          <h3 class="xp-role" data-fr="Fondateur &amp; Dirigeant" data-en="Founder &amp; Director">Fondateur &amp; Dirigeant</h3>
-          <div class="xp-org">ONE-DECO SAS · e-commerce &amp; <span data-fr="domotique" data-en="home automation">domotique</span></div>
-          <p data-fr="J'ai créé et piloté l'entreprise de bout en bout : produit, données, opérations et distribution multi-enseignes. C'est là que j'ai appris l'ownership, la décision sous contrainte et le pilotage par la donnée."
+        <div class="main">
+          <h3 data-fr="Fondateur &amp; Dirigeant" data-en="Founder &amp; Director">Fondateur &amp; Dirigeant</h3>
+          <div class="xp-org" data-fr="ONE-DECO SAS · e-commerce &amp; domotique" data-en="ONE-DECO SAS · e-commerce &amp; home automation">ONE-DECO SAS · e-commerce &amp; domotique</div>
+          <p class="desc" data-fr="J'ai créé et piloté l'entreprise de bout en bout : produit, données, opérations et distribution multi-enseignes. C'est là que j'ai appris l'ownership, la décision sous contrainte et le pilotage par la donnée."
              data-en="I founded and ran the company end to end: product, data, operations and multi-retailer distribution. This is where I learned ownership, deciding under constraints, and steering by the numbers.">J'ai créé et piloté l'entreprise de bout en bout : produit, données, opérations et distribution multi-enseignes. C'est là que j'ai appris l'ownership, la décision sous contrainte et le pilotage par la donnée.</p>
-          <div class="xp-kpis">
-            <span class="kpi" data-fr="<b>200+</b> références · Leroy Merlin, ManoMano" data-en="<b>200+</b> references · Leroy Merlin, ManoMano"><b>200+</b> références · Leroy Merlin, ManoMano</span>
-            <span class="kpi" data-fr="<b>11</b> magasins (Rhône-Alpes)" data-en="<b>11</b> stores (Rhône-Alpes)"><b>11</b> magasins (Rhône-Alpes)</span>
-            <span class="kpi" data-fr="reporting &amp; KPI automatisés" data-en="automated reporting &amp; KPIs">reporting &amp; KPI automatisés</span>
+          <div class="figs">
+            <div class="fig"><b>200+</b><span data-fr="références · Leroy Merlin, ManoMano" data-en="references · Leroy Merlin, ManoMano">références · Leroy Merlin, ManoMano</span></div>
+            <div class="fig"><b>11</b><span data-fr="magasins (Rhône-Alpes)" data-en="stores (Rhône-Alpes)">magasins (Rhône-Alpes)</span></div>
           </div>
+          <p class="tags"><span data-fr="reporting &amp; KPI automatisés" data-en="automated reporting &amp; KPIs">reporting &amp; KPI automatisés</span></p>
         </div>
       </div>
 
-      <div class="xp-item reveal">
-        <div>
+      <div class="xp-item grid">
+        <div class="side">
           <div class="xp-when">2024 — 2025</div>
           <div class="xp-where" data-fr="Genève &amp; Zurich" data-en="Geneva &amp; Zurich">Genève &amp; Zurich</div>
         </div>
-        <div class="xp-main">
-          <h3 class="xp-role" data-fr="Agent d'escale — Gestion d'information" data-en="Ground Operations Agent — Information handling">Agent d'escale — Gestion d'information</h3>
+        <div class="main">
+          <h3 data-fr="Agent d'escale — Gestion d'information" data-en="Ground Operations Agent — Information handling">Agent d'escale — Gestion d'information</h3>
           <div class="xp-org" data-fr="dnata · environnement régulé multi-sites" data-en="dnata · regulated multi-site environment">dnata · environnement régulé multi-sites</div>
-          <p data-fr="Traitement de données opérationnelles en temps réel dans un environnement exigeant, régulé et multi-sites. Rigueur, procédures strictes, et expérience déjà acquise côté suisse."
+          <p class="desc" data-fr="Traitement de données opérationnelles en temps réel dans un environnement exigeant, régulé et multi-sites. Rigueur, procédures strictes, et expérience déjà acquise côté suisse."
              data-en="Real-time operational data handling in a demanding, regulated, multi-site environment. Rigor, strict procedures, and hands-on experience already on the Swiss side.">Traitement de données opérationnelles en temps réel dans un environnement exigeant, régulé et multi-sites. Rigueur, procédures strictes, et expérience déjà acquise côté suisse.</p>
-          <div class="xp-kpis">
-            <span class="kpi" data-fr="temps réel" data-en="real-time">temps réel</span>
-            <span class="kpi" data-fr="multi-sites régulés" data-en="regulated multi-site">multi-sites régulés</span>
-          </div>
+          <p class="tags"><span data-fr="temps réel" data-en="real-time">temps réel</span><span data-fr="multi-sites régulés" data-en="regulated multi-site">multi-sites régulés</span></p>
         </div>
       </div>
     </div>
 
-    <div class="edu reveal">
-      <div class="edu-item">
-        <div class="edu-deg" data-fr="Master Management des Systèmes d'Information" data-en="MSc Information Systems Management">Master Management des Systèmes d'Information</div>
-        <div class="edu-meta" data-fr="HES-SO Lausanne · en cours · 2025–présent" data-en="HES-SO Lausanne · in progress · 2025–present">HES-SO Lausanne · en cours · 2025–présent</div>
-      </div>
-      <div class="edu-item">
-        <div class="edu-deg">Google Data Analytics</div>
-        <div class="edu-meta" data-fr="Certificat pro. · Coursera / Google · 2025–2026" data-en="Professional Certificate · Coursera / Google · 2025–2026">Certificat pro. · Coursera / Google · 2025–2026</div>
-      </div>
-      <div class="edu-item">
-        <div class="edu-deg" data-fr="Bachelor — Finance" data-en="BSc — Finance">Bachelor — Finance</div>
-        <div class="edu-meta">HES Swiss UMEF Genève · 2020–2023</div>
-      </div>
-      <div class="edu-item">
-        <div class="edu-deg" data-fr="Baccalauréat STI2D" data-en="Baccalaureate STI2D">Baccalauréat STI2D</div>
-        <div class="edu-meta" data-fr="Lycée St-Exupéry, Bellegarde · 2020" data-en="Lycée St-Exupéry, Bellegarde · 2020">Lycée St-Exupéry, Bellegarde · 2020</div>
+    <div class="edu grid">
+      <div class="side label" data-fr="Formation" data-en="Education">Formation</div>
+      <div class="main edu-list">
+        <div class="edu-item">
+          <div class="edu-deg" data-fr="Master Management des Systèmes d'Information" data-en="MSc Information Systems Management">Master Management des Systèmes d'Information</div>
+          <div class="edu-meta" data-fr="HES-SO Lausanne · en cours · 2025–présent" data-en="HES-SO Lausanne · in progress · 2025–present">HES-SO Lausanne · en cours · 2025–présent</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-deg">Google Data Analytics</div>
+          <div class="edu-meta" data-fr="Certificat pro. · Coursera / Google · 2025–2026" data-en="Professional Certificate · Coursera / Google · 2025–2026">Certificat pro. · Coursera / Google · 2025–2026</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-deg" data-fr="Bachelor — Finance" data-en="BSc — Finance">Bachelor — Finance</div>
+          <div class="edu-meta">HES Swiss UMEF Genève · 2020–2023</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-deg" data-fr="Baccalauréat STI2D" data-en="Baccalaureate STI2D">Baccalauréat STI2D</div>
+          <div class="edu-meta">Lycée St-Exupéry, Bellegarde · 2020</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="skills">
+<section class="block" id="skills">
   <div class="wrap">
-    <div class="shead reveal">
-      <span class="eyebrow" data-fr="Compétences" data-en="Skills">Compétences</span>
-      <h2 data-fr="La stack." data-en="The stack.">La stack.</h2>
+    <div class="shead grid">
+      <div class="side label"><b>04</b><span data-fr="Compétences" data-en="Skills">Compétences</span></div>
+      <h2 class="main" data-fr="La stack." data-en="The stack.">La stack.</h2>
     </div>
-    <div class="skills">
-      <div class="skill hot reveal"><h4 data-fr="Gouvernance &amp; conformité" data-en="Governance &amp; compliance">Gouvernance &amp; conformité</h4>
-        <ul>
-          <li data-fr="nLPD (Suisse), RGPD" data-en="Swiss nFADP, GDPR">nLPD (Suisse), RGPD</li>
-          <li data-fr="Gouvernance des données, MDM" data-en="Data governance, MDM">Gouvernance des données, MDM</li>
-          <li data-fr="Audit trail, défense anti-injection" data-en="Audit trails, injection defense">Audit trail, défense anti-injection</li>
-        </ul></div>
-      <div class="skill reveal"><h4 data-fr="IA &amp; agentique" data-en="AI &amp; agentic">IA &amp; agentique</h4>
-        <ul>
-          <li data-fr="Systèmes multi-agents" data-en="Multi-agent systems">Systèmes multi-agents</li>
-          <li>Ollama (LLM local), MCP</li>
-          <li data-fr="Machine learning (scikit-learn)" data-en="Machine learning (scikit-learn)">Machine learning (scikit-learn)</li>
-        </ul></div>
-      <div class="skill reveal"><h4 data-fr="Données &amp; analyse" data-en="Data &amp; analysis">Données &amp; analyse</h4>
-        <ul>
-          <li>Python, SQL</li>
-          <li data-fr="Power BI, visualisation" data-en="Power BI, visualisation">Power BI, visualisation</li>
-          <li data-fr="Pipelines, qualité &amp; traçabilité" data-en="Pipelines, quality &amp; traceability">Pipelines, qualité &amp; traçabilité</li>
-        </ul></div>
-      <div class="skill reveal"><h4 data-fr="Automatisation" data-en="Automation">Automatisation</h4>
-        <ul>
-          <li data-fr="Automatisation des reportings" data-en="Reporting automation">Automatisation des reportings</li>
-          <li>Power Automate</li>
-          <li>n8n, workflows</li>
-        </ul></div>
-      <div class="skill reveal"><h4 data-fr="Analyse métier" data-en="Business analysis">Analyse métier</h4>
-        <ul>
-          <li>BPMN</li>
-          <li data-fr="Recueil des besoins, ateliers" data-en="Requirements, workshops">Recueil des besoins, ateliers</li>
-          <li>JIRA, specs</li>
-        </ul></div>
-      <div class="skill reveal"><h4 data-fr="Langues" data-en="Languages">Langues</h4>
-        <ul>
-          <li data-fr="Français — natif" data-en="French — native">Français — natif</li>
-          <li data-fr="Anglais — courant" data-en="English — fluent">Anglais — courant</li>
-          <li data-fr="Arabe — avancé" data-en="Arabic — advanced">Arabe — avancé</li>
-        </ul></div>
+    <div class="grid">
+      <div class="main skills">
+        <div class="skill hot"><h4 data-fr="Gouvernance &amp; conformité" data-en="Governance &amp; compliance">Gouvernance &amp; conformité</h4>
+          <ul>
+            <li data-fr="nLPD (Suisse), RGPD" data-en="Swiss nFADP, GDPR">nLPD (Suisse), RGPD</li>
+            <li data-fr="Gouvernance des données, MDM" data-en="Data governance, MDM">Gouvernance des données, MDM</li>
+            <li data-fr="Audit trail, défense anti-injection" data-en="Audit trails, injection defense">Audit trail, défense anti-injection</li>
+          </ul></div>
+        <div class="skill"><h4 data-fr="IA &amp; agentique" data-en="AI &amp; agentic">IA &amp; agentique</h4>
+          <ul>
+            <li data-fr="Systèmes multi-agents" data-en="Multi-agent systems">Systèmes multi-agents</li>
+            <li data-fr="Ollama (LLM local), MCP" data-en="Ollama (local LLM), MCP">Ollama (LLM local), MCP</li>
+            <li>Machine learning (scikit-learn)</li>
+          </ul></div>
+        <div class="skill"><h4 data-fr="Données &amp; analyse" data-en="Data &amp; analysis">Données &amp; analyse</h4>
+          <ul>
+            <li>Python, SQL</li>
+            <li data-fr="Power BI, visualisation" data-en="Power BI, visualisation">Power BI, visualisation</li>
+            <li data-fr="Pipelines, qualité &amp; traçabilité" data-en="Pipelines, quality &amp; traceability">Pipelines, qualité &amp; traçabilité</li>
+          </ul></div>
+        <div class="skill"><h4 data-fr="Automatisation" data-en="Automation">Automatisation</h4>
+          <ul>
+            <li data-fr="Automatisation des reportings" data-en="Reporting automation">Automatisation des reportings</li>
+            <li>Power Automate</li>
+            <li>n8n, workflows</li>
+          </ul></div>
+        <div class="skill"><h4 data-fr="Analyse métier" data-en="Business analysis">Analyse métier</h4>
+          <ul>
+            <li>BPMN</li>
+            <li data-fr="Recueil des besoins, ateliers" data-en="Requirements, workshops">Recueil des besoins, ateliers</li>
+            <li>JIRA, specs</li>
+          </ul></div>
+        <div class="skill"><h4 data-fr="Langues" data-en="Languages">Langues</h4>
+          <ul>
+            <li data-fr="Français — natif" data-en="French — native">Français — natif</li>
+            <li data-fr="Anglais — courant" data-en="English — fluent">Anglais — courant</li>
+            <li data-fr="Arabe — avancé" data-en="Arabic — advanced">Arabe — avancé</li>
+          </ul></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <div class="wrap reveal">
-    <span class="eyebrow" data-fr="Contact" data-en="Contact">Contact</span>
-    <div class="shead"><h2 data-fr="Parlons-en." data-en="Let's talk.">Parlons-en.</h2></div>
-    <p class="lead" data-fr="Ouvert aux postes IA, data et automatisation dans la région Genève – Lausanne. Le plus simple est de m'écrire directement."
-       data-en="Open to AI, data and automation roles in the Geneva – Lausanne area. The easiest way is to email me directly.">Ouvert aux postes IA, data et automatisation dans la région Genève – Lausanne. Le plus simple est de m'écrire directement.</p>
-    <div class="contactlinks">
-      <a class="btn pri" href="mailto:nasserzenati.contact@gmail.com">nasserzenati.contact@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/nasserzenati" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-      <a class="btn" href="https://github.com/nasserzenati" target="_blank" rel="noopener">GitHub &#8599;</a>
+<section class="block contact" id="contact">
+  <div class="wrap">
+    <div class="shead grid">
+      <div class="side label"><b>05</b><span>Contact</span></div>
+      <h2 class="main" data-fr="Parlons-en." data-en="Let’s talk.">Parlons-en.</h2>
+    </div>
+    <div class="grid">
+      <div class="main">
+        <p class="lead" data-fr="Ouvert aux postes IA, data et automatisation dans la région Genève – Lausanne. Le plus simple est de m'écrire directement."
+           data-en="Open to AI, data and automation roles in the Geneva – Lausanne area. The easiest way is to email me directly.">Ouvert aux postes IA, data et automatisation dans la région Genève – Lausanne. Le plus simple est de m'écrire directement.</p>
+        <a class="mail" href="mailto:nasserzenati.contact@gmail.com">nasserzenati.contact@gmail.com</a>
+        <div class="contactlinks">
+          <a class="btn" href="https://www.linkedin.com/in/nasserzenati" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          <a class="btn" href="https://github.com/nasserzenati" target="_blank" rel="noopener">GitHub &#8599;</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
@@ -638,22 +599,23 @@
 </footer>
 
 <script>
+  var TITLES={fr:'Nasser Zenati · Analyse métier, données, IA',en:'Nasser Zenati · Business analysis, data, AI'};
   function setLang(l){
     document.documentElement.lang=l;
-    document.getElementById('fr').classList.toggle('on', l==='fr');
-    document.getElementById('en').classList.toggle('on', l==='en');
+    document.title=TITLES[l];
+    ['fr','en'].forEach(function(k){
+      var b=document.getElementById(k);
+      b.classList.toggle('on',k===l);
+      b.setAttribute('aria-pressed',k===l?'true':'false');
+    });
     document.querySelectorAll('[data-'+l+']').forEach(function(el){
-      el.innerHTML = el.getAttribute('data-'+l);
+      el.innerHTML=el.getAttribute('data-'+l);
     });
   }
   (function(){
     var p=new URLSearchParams(location.search).get('lang');
     setLang(p==='en'?'en':'fr');
   })();
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 </script>
 <script data-goatcounter="https://nasserzenati.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
