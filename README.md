@@ -19,8 +19,8 @@ Ouvrir `http://localhost:8000/` (français) ou `http://localhost:8000/?lang=en` 
 
 ## Simulateur
 
-- Heures libérées/an = heures manuelles/semaine × part récupérable × semaines travaillées.
-- Valeur annuelle = heures libérées/an × coût horaire chargé.
+- Heures libérées/an (équipe) = nombre de collaborateurs × heures manuelles moyennes par personne/semaine × part récupérable × semaines travaillées.
+- Valeur annuelle = heures libérées/an (équipe) × coût horaire complet moyen par personne. Coût horaire = (salaire brut + charges employeur + frais indirects éventuels) / heures travaillées ; exemple fictif : 8’000 CHF / 160 h = 50 CHF/h.
 - Taux de référence indicatif : 60 % (modifiable selon le processus), sans garantie de résultat.
 - 46 semaines par défaut, personnalisables ; CHF est la devise par défaut (marché suisse) ; EUR reste une option de saisie, sans conversion monétaire.
 - Les résultats représentent une valeur de temps hypothétique, **pas** des économies garanties. Les coûts de développement et de maintenance ne sont pas inclus.
@@ -30,7 +30,7 @@ Ouvrir `http://localhost:8000/` (français) ou `http://localhost:8000/?lang=en` 
 node tests/calculator.test.cjs
 ```
 
-Le test couvre les calculs, les limites, la devise, le changement de langue, la réinitialisation et le message prérempli. Le presse-papiers est simulé ; un test manuel reste requis.
+Le test couvre les calculs individuels et d’équipe, les limites, la devise, le changement de langue, la réinitialisation et le message prérempli. Le presse-papiers est simulé ; un test manuel reste requis.
 
 ## Maintenance
 
